@@ -1,0 +1,250 @@
+﻿@model List<PPS_Smurfit_Landing_Page_Armadoras.Managers.ModelFactories.ClienteVM>
+
+@{
+    ViewData["Title"] = "Clientes y Sucursales";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.css" />
+    <link rel="stylesheet" href="~/css/modalesABMclienteSucursal.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/indexclientes.css" asp-append-version="true" />
+}
+
+<div class="main-container">
+
+    <div class="header-container">
+        <h2 class="titulo-vidrio">@ViewData["Title"]</h2> 
+    </div>
+
+    <div id="mensajeExitoSucursal" class="alert alert-success" style="display: none; margin:2rem auto; max-width: 600px;"></div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success-custom" role="alert" id="success-message"
+             style="margin: 2.5rem auto 1rem auto;
+                    background-color: #d4edda; color: #155724;
+                    border: 1px solid #c3e6cb; padding: 15px 20px;
+                    border-radius: 8px; text-align: center;
+                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                    transition: opacity 1s ease;">
+            @TempData["Success"]
+        </div>
+    }
+
+    <div class="boton-container">
+        <a href="javascript:void(0);" id="btnAbrirModalCrear" class="btn-agregar">
+            <span class="btn-icon">+</span> Crear Cliente
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning-custom" role="alert">
+            No se encontraron clientes para mostrar.
+        </div>
+    }
+    else
+    {
+        <div class="tabla-scroll-container">
+            <table id="tablaSoloClientes" class="tabla-elegante">
+                <thead>
+                    <tr>
+                        <th>CUIT</th>
+                        <th>Razón Social</th>
+                        <th>Nombre</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var cliente in Model)
+                    {
+                        <tr>
+                            <td class="text-truncate">@cliente.cuit</td>
+                            <td class="text-truncate">@cliente.razon_social</td>
+                            <td class="text-truncate">@cliente.nombre</td>
+                            <td class="text-truncate">@cliente.estado_cliente</td>
+                            <td>
+                                <div class="acciones-btns">
+                                    <a href="javascript:void(0);"
+                                       onclick='abrirModalEditar("@Url.Action("EditarSoloCliente", "Clientes", new { cuit = cliente.cuit })")'
+                                       class="btn-modificar btn-sm">Modificar</a>
+
+                                    @if (cliente.estado_cliente == "activo")
+                                    {
+                                        <form asp-action="CambiarEstadoCliente" method="post" style="display:inline;" class="form-cambiar-estado" data-cuit="@cliente.cuit" data-nuevoestado="inactivo">
+                                            <input type="hidden" name="cuit" value="@cliente.cuit" />
+                                            <input type="hidden" name="nuevoEstado" value="inactivo" />
+                                            <button type="button" class="btn-eliminar btn-sm btn-confirmar-cambio-estado">Desactivar</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <form asp-action="CambiarEstadoCliente" method="post" style="display:inline;" class="form-cambiar-estado" data-cuit="@cliente.cuit" data-nuevoestado="activo">
+                                            <input type="hidden" name="cuit" value="@cliente.cuit" />
+                                            <input type="hidden" name="nuevoEstado" value="activo" />
+                                            <button type="button" class="btn-activar btn-sm btn-confirmar-cambio-estado">Activar</button>
+                                        </form>
+                                    }
+
+                                    <a asp-action="IndexSoloSucursales" asp-route-cuit="@cliente.cuit" class="btn-modificar btn-sm">Sucursales</a>
+
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<!-- Modal personalizado para confirmación -->
+<div id="modalConfirmacion" class="modal-custom" style="display:none;">
+    <div class="modal-content-custom" style="max-width: 400px; padding: 20px;">
+        <p id="mensajeConfirmacion" style="font-size: 16px; margin-bottom: 20px; color: #e0e0e0;"></p>
+        <div style="text-align: right;">
+            <button id="btnConfirmarConfirmacion" class="btn-guardar">Confirmar</button>
+            <button id="btnCancelarConfirmacion" class="btn-cancelar" style="margin-right: 10px;">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<div id="modalCrearCliente" class="modal-custom" style="display: none;">
+    <div class="modal-content-custom">
+        <span class="modal-close" id="btnCerrarModalCrear">&times;</span>
+        <div id="contenidoModalCrear"></div>
+    </div>
+</div>
+
+<div id="modalEditarCliente" class="modal-custom" style="display: none;">
+    <div class="modal-content-custom">
+        <span class="modal-close" id="btnCerrarModalEditar">&times;</span>
+        <div id="contenidoModalEditar"></div>
+    </div>
+</div>
+
+<!-- Modal para Sucursales -->
+<div id="modalSucursales" class="modal-custom" style="display: none;">
+    <div class="modal-content-custom">
+        <span class="modal-close" id="btnCerrarModalSucursales">&times;</span>
+        <div id="contenidoModalSucursales"></div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
+    <script>
+        $(document).ready(function () {
+            var table = $('#tablaSoloClientes').DataTable({
+                paging: false,
+                searching: true,
+                info: false,
+                lengthChange: false,
+                ordering: true,
+                order: [],
+                fixedHeader: true,
+                language: {
+                    url: "//cdn.datatables.net/plug-ins/2.3.2/i18n/es-ES.json"
+                },
+                dom: 't'
+            });
+
+            // Ocultar buscador nativo de DataTables
+            $('#tablaSoloClientes_filter').hide();
+
+            // Buscar en tiempo real desde el input del navbar
+            $('.search-navbar-form input[name="query"]').on('input', function () {
+                var value = $(this).val();
+                table.search(value).draw();
+            });
+
+            // Evitar que se recargue la página al hacer submit en el navbar
+            $('.search-navbar-form').on('submit', function (e) {
+                e.preventDefault();
+            });
+
+            // Desvanecer mensaje de éxito
+            setTimeout(function () {
+                const msg = document.getElementById('success-message');
+                if (msg) {
+                    msg.style.transition = "opacity 1s ease";
+                    msg.style.opacity = 0;
+                    setTimeout(() => msg.style.display = "none", 1000);
+                }
+            }, 4000);
+
+            // Variable para guardar el form que se va a enviar
+            var formularioParaEnviar = null;
+
+            // Evento click para abrir modal de confirmación
+            $(document).on('click', '.btn-confirmar-cambio-estado', function () {
+                const form = $(this).closest('form');
+                const nuevoEstado = form.data('nuevoestado');
+                const entidad = 'cliente';
+
+                $('#mensajeConfirmacion').text(`¿Estás seguro que querés cambiar el estado del ${entidad} a "${nuevoEstado}"?`);
+                $('#modalConfirmacion').fadeIn();
+
+                formularioParaEnviar = form;
+            });
+
+            // Cancelar confirmación
+            $('#btnCancelarConfirmacion').click(function () {
+                $('#modalConfirmacion').fadeOut();
+                formularioParaEnviar = null;
+            });
+
+            // Confirmar y enviar form
+            $('#btnConfirmarConfirmacion').click(function () {
+                if (formularioParaEnviar) {
+                    formularioParaEnviar.submit();
+                    formularioParaEnviar = null;
+                    $('#modalConfirmacion').fadeOut();
+                }
+            });
+        });
+
+        // Modal: abrir modal de creación
+        $(document).on('click', '#btnAbrirModalCrear', function () {
+            $('#contenidoModalCrear').load('/Clientes/CrearSoloCliente', function () {
+                $('#modalCrearCliente').show();
+            });
+        });
+
+        // Modal: cerrar modal de creación
+        $(document).on('click', '#btnCerrarModalCrear', function () {
+            $('#modalCrearCliente').hide();
+            $('#contenidoModalCrear').html('');
+        });
+
+        // Modal: abrir modal de edición (función global)
+        function abrirModalEditar(url) {
+            $('#contenidoModalEditar').load(url, function () {
+                $('#modalEditarCliente').show();
+            });
+        }
+
+        // Modal: cerrar modal de edición
+        $(document).on('click', '#btnCerrarModalEditar', function () {
+            $('#modalEditarCliente').hide();
+            $('#contenidoModalEditar').html('');
+        });
+
+        // Función para abrir modal de sucursales
+        function abrirModalSucursales(url) {
+            $('#contenidoModalSucursales').load(url, function () {
+                $('#modalSucursales').show();
+            });
+        }
+
+        // Cerrar modal de sucursales
+        $(document).on('click', '#btnCerrarModalSucursales', function () {
+            $('#modalSucursales').hide();
+            $('#contenidoModalSucursales').html('');
+        });
+
+    </script>
+}

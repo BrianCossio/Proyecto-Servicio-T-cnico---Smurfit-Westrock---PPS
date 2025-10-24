@@ -1,0 +1,519 @@
+﻿/* Reset básico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #212529;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* HEADER FIJO - OPTIMIZADO */
+nav.navbar-custom {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background-color: #030754;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    z-index: 1030;
+    padding: 0 1rem;
+    flex-shrink: 0;
+}
+
+    nav.navbar-custom .container-fluid {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        height: 100%;
+        /* CLAVE: Evita que los elementos se envuelvan */
+        flex-wrap: nowrap;
+        gap: 1rem;
+    }
+
+/* LOGO IZQUIERDA - Tamaño fijo */
+.navbar-brand {
+    flex-shrink: 0;
+    width: auto;
+    min-width: fit-content;
+}
+
+    .navbar-brand img {
+        height: 40px;
+        width: auto;
+    }
+
+/* MENÚ Y BUSCADOR CENTRADO - OPTIMIZADO */
+#navbarContent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+    /* CLAVE: Previene que se envuelva */
+    flex-wrap: nowrap;
+    gap: 1rem;
+    /* Permite que se comprima si es necesario */
+    min-width: 0;
+}
+
+/* MENÚ NAVEGACIÓN - OPTIMIZADO */
+ul.navbar-nav {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    /* CLAVE: Evita que se envuelva en líneas nuevas */
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    /* Permite compresión */
+    min-width: 0;
+    flex-shrink: 1;
+}
+
+    ul.navbar-nav li {
+        /* Permite que los elementos se compriman */
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+        ul.navbar-nav li a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem; /* Más cómodo */
+            font-weight: 500;
+            font-size: 0.9rem;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+            white-space: normal; /* Permite que el texto se muestre en varias líneas si es largo */
+            overflow: visible; /* No recorta el texto */
+            text-overflow: unset; /* Quita puntos suspensivos */
+            display: block;
+            max-width: none; /* Sin límite de ancho */
+        }
+
+            /* Hover sin agrandar */
+            ul.navbar-nav li a:hover,
+            ul.navbar-nav li a:focus {
+                background-color: rgba(255, 255, 255, 0.1);
+                box-shadow: none; /* O mantené si querés sombra */
+                border-color: transparent;
+                transform: none; /* Quita escala */
+                overflow: visible;
+                max-width: none;
+            }
+
+        /* Para el item activo */
+        ul.navbar-nav li.active a {
+            background-color: #0b3d91;
+            color: #1eff00;
+            box-shadow: 0 0 8px #1eff00;
+            font-weight: 700;
+            transform: none; /* Quita escala */
+        }
+
+
+/* BUSCADOR - OPTIMIZADO */
+.search-navbar-form {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    min-width: fit-content;
+}
+
+    .search-navbar-form input[type="search"] {
+        width: 180px; /* Tamaño fijo más pequeño */
+        padding: 0.3rem 0.75rem;
+        border-radius: 9999px;
+        border: 1px solid #ced4da;
+        font-size: 0.85rem;
+        background-color: white;
+        color: #212529;
+        transition: 0.3s all ease-in-out;
+    }
+
+        .search-navbar-form input[type="search"]:focus {
+            border-color: #1eff00;
+            outline: none;
+            box-shadow: 0 0 8px #1eff00;
+            width: 220px; /* Se expande al hacer focus */
+        }
+
+/* ZONA USUARIO Y LOGOUT - DERECHA */
+nav.navbar-custom .d-flex.align-items-center:last-child {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+    min-width: fit-content;
+}
+
+.navbar-text {
+    color: white;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    /* Oculta texto largo en pantallas pequeñas */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+/* BOTÓN LOGOUT */
+.logout-btn {
+    background-color: transparent;
+    border: 2px solid #1eff00;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+    .logout-btn:hover {
+        background-color: #1eff00;
+        color: #030754;
+        box-shadow: 0 0 10px #1eff00;
+        transform: scale(1.05);
+    }
+
+/* Menú desplegable personalizado para el ítem ABM */
+ul.navbar-nav li.dropdown {
+    position: relative;
+}
+
+    ul.navbar-nav li.dropdown .dropdown-toggle::after {
+        content: " ▼";
+        font-size: 0.7rem;
+    }
+
+    /* Estilo base del toggle ABM */
+    ul.navbar-nav li.dropdown .dropdown-toggle {
+        display: block;
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+        /* Estilo cuando el botón ABM está activo (si alguna subopción lo está) */
+        ul.navbar-nav li.dropdown .dropdown-toggle.active {
+            color: #1eff00;
+            font-weight: bold;
+        }
+
+    /* Dropdown en sí */
+    ul.navbar-nav li.dropdown .dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: #030754;
+        border: 1px solid #1eff00;
+        border-radius: 4px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        min-width: 200px;
+        z-index: 2000;
+        padding: 0.5rem 0;
+    }
+
+    ul.navbar-nav li.dropdown:hover .dropdown-menu {
+        display: block;
+    }
+
+    /* Links internos del dropdown */
+    ul.navbar-nav li.dropdown .dropdown-menu li a {
+        display: block;
+        padding: 0.4rem 1rem;
+        font-size: 0.85rem;
+        color: white;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background 0.3s, color 0.3s;
+    }
+
+        /* Hover en items del menú */
+        ul.navbar-nav li.dropdown .dropdown-menu li a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #1eff00;
+        }
+
+        /* Estilo para item activo dentro del menú desplegable */
+        ul.navbar-nav li.dropdown .dropdown-menu li a.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: #1eff00;
+            font-weight: bold;
+        }
+
+/* MAIN CONTENT */
+main[role="main"],
+.main-content {
+    flex: 1;
+    padding-top: 56px;
+    padding-bottom: 65px;
+    overflow-y: auto;
+    width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* FOOTER FIJO */
+footer.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 65px;
+    background-color: #030754;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.3);
+    z-index: 1040;
+    flex-shrink: 0;
+}
+
+    footer.footer .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        width: 100%;
+        max-width: 1200px;
+        height: 100%;
+    }
+
+    footer.footer .navbar-brand {
+        flex-shrink: 0;
+    }
+
+        footer.footer .navbar-brand img {
+            height: 35px;
+            filter: none;
+        }
+
+    footer.footer .text-center {
+        flex-grow: 1;
+        text-align: center;
+        font-weight: 500;
+        color: white;
+        font-size: 0.9rem;
+        margin: 0;
+        line-height: 1;
+    }
+
+/* CONTENEDOR PARA EL CONTENIDO DE LAS VISTAS */
+.container,
+.container-fluid {
+    flex: 1;
+    padding: 1rem;
+}
+
+/* Para tablas y contenido que necesite scroll */
+.table-responsive {
+    max-height: calc(100vh - 160px);
+    overflow-y: auto;
+}
+
+/* RESPONSIVE MEJORADO */
+@media (max-width: 1200px) {
+    /* Para pantallas medianas */
+    ul.navbar-nav li a {
+        font-size: 0.8rem;
+        padding: 0.3rem 0.5rem;
+        max-width: 150px;
+    }
+
+    .search-navbar-form input[type="search"] {
+        width: 160px;
+    }
+
+    .navbar-text {
+        max-width: 150px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 992px) {
+    /* Para tablets */
+    ul.navbar-nav {
+        gap: 0.3rem;
+    }
+
+        ul.navbar-nav li a {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.4rem;
+            max-width: 120px;
+        }
+
+    .search-navbar-form input[type="search"] {
+        width: 140px;
+        font-size: 0.8rem;
+    }
+
+    .navbar-text {
+        display: none; /* Oculta texto de usuario en tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    /* Para móviles */
+    nav.navbar-custom {
+        height: 70px;
+        padding: 0.5rem;
+    }
+
+        nav.navbar-custom .container-fluid {
+            flex-direction: column;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+    main[role="main"],
+    .main-content {
+        padding-top: 70px;
+        padding-bottom: 90px;
+    }
+
+    #navbarContent {
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%;
+    }
+
+    ul.navbar-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.25rem;
+    }
+
+        ul.navbar-nav li a {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.3rem;
+            max-width: 100px;
+        }
+
+    .search-navbar-form {
+        width: 100%;
+        justify-content: center;
+    }
+
+        .search-navbar-form input[type="search"] {
+            width: 200px;
+            max-width: 250px;
+        }
+
+    footer.footer {
+        height: auto;
+        min-height: 90px;
+        padding: 0.5rem;
+    }
+
+        footer.footer .container {
+            flex-direction: column;
+            text-align: center;
+            gap: 0.5rem;
+            height: auto;
+        }
+
+        footer.footer .navbar-brand img {
+            height: 30px;
+        }
+
+        footer.footer .text-center {
+            font-size: 0.8rem;
+        }
+
+    .table-responsive {
+        max-height: calc(100vh - 200px);
+    }
+}
+
+/* MODAL LOGOUT GLASSMORPHISM */
+.logout-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(3, 7, 84, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.logout-modal-content {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 2rem;
+    text-align: center;
+    width: 320px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+    .logout-modal-content button {
+        margin: 0.5rem;
+        padding: 0.5rem 1.2rem;
+        border: none;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.3s ease-in-out;
+    }
+
+.btn-outline-secondary {
+    background-color: transparent;
+    border: 2px solid #ff4d4f;
+    color: #ff4d4f;
+}
+
+    .btn-outline-secondary:hover {
+        background-color: #ff4d4f;
+        color: #030754;
+        box-shadow: 0 0 10px #ff4d4f;
+    }
+
+.btn-outline-danger {
+    background-color: transparent;
+    border: 2px solid #1eff00;
+    color: #1eff00;
+}
+
+    .btn-outline-danger:hover {
+        background-color: #1eff00;
+        color: white;
+        box-shadow: 0 0 10px #1eff00;
+    }

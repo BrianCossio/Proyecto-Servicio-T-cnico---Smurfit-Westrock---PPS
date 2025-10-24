@@ -1,0 +1,75 @@
+﻿@model List<PPS_Smurfit_Landing_Page_Armadoras.Managers.Entidades.Cliente>
+
+@{
+    ViewData["Title"] = "Gestión de Clientes";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/indexclientes.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.css" />
+}
+
+<div class="header-container">
+    <h2 class="titulo-vidrio">@ViewData["Title"]</h2>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning-custom">
+        No se encontraron clientes para mostrar.
+    </div>
+}
+else
+{
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success-custom" role="alert" id="alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger-custom" role="alert" id="alert-error">
+            @TempData["Error"]
+        </div>
+    }
+    <div class="tabla-scroll-container">
+        <table class="tabla-elegante" id="tablaClientes">
+            <thead>
+                <tr>
+                    <th>CUIT</th>
+                    <th>Razón Social</th>
+                    <th>Mercado</th>
+                    <th>Nombre</th>
+                    <th>Planta</th>
+                    <th>ID Sucursal</th>
+                    <th>Ubicación</th>
+                    <th>Provincia</th>
+                    @* Acciones comentadas *@
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var cliente in Model)
+                {
+                    <tr>
+                        <td class="text-truncate">@cliente.cuit</td>
+                        <td class="text-truncate">@(cliente.razon_social ?? "Sin razón social")</td>
+                        <td class="text-truncate">@cliente.mercado</td>
+                        <td class="text-truncate">@cliente.nombre</td>
+                        <td class="text-truncate">@cliente.planta</td>
+                        <td class="text-truncate">@cliente.id_sucursal</td>
+                        <td class="text-truncate">@cliente.ubicacion</td>
+                        <td class="text-truncate">@cliente.provincia</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
+    <script src="~/js/indexclientes.js" asp-append-version="true"></script>
+}

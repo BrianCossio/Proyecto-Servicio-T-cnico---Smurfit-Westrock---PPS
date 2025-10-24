@@ -1,0 +1,137 @@
+﻿
+@model PPS_Smurfit_Landing_Page_Armadoras.Managers.ModelFactories.SucursalClienteVM
+
+@{
+    if (Context.Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+    {
+        Layout = null;
+    }
+
+    ViewData["Title"] = "Crear Sucursal";
+    var provincias = ViewBag.Provincias as List<string>;
+}
+
+<link rel="stylesheet" href="~/css/ventanasAbmUsuarios.css" />
+
+<div class="formulario-personalizado sin-padding">
+    <h2>@ViewData["Title"]</h2>
+
+    @if (ViewData.ModelState.ErrorCount > 0)
+    {
+        <div class="alert alert-danger" role="alert">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <p>@error.ErrorMessage</p>
+            }
+        </div>
+    }
+
+    <form asp-action="CrearSucursal" method="post" id="formCrearSucursal">
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="cuit" />
+
+        <div class="form-columns">
+            <div class="grupo-campo">
+                <label asp-for="ubicacion" class="form-label">Ubicación</label>
+                <input asp-for="ubicacion" class="form-control" required />
+                <span asp-validation-for="ubicacion" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="provincia" class="form-label">Provincia</label>
+                <select asp-for="provincia" class="form-control" required>
+                    <option value="">Seleccione una provincia</option>
+                    @if (provincias != null)
+                    {
+                        foreach (var p in provincias)
+                        {
+                            <option value="@p">@p</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="provincia" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="planta" class="form-label">Planta</label>
+                <input asp-for="planta" class="form-control" required />
+                <span asp-validation-for="planta" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="mercado" class="form-label">Mercado</label>
+                <select asp-for="mercado" class="form-control" required>
+                    <option value="">Seleccione un mercado</option>
+                    <option value="INDUSTRIAL">INDUSTRIAL</option>
+                    <option value="AGRICOLA">AGRICOLA</option>
+                    <option value="VARIOS">VARIOS</option>
+                </select>
+                <span asp-validation-for="mercado" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="estado_sucursal" class="form-label">Estado</label>
+                <select asp-for="estado_sucursal" class="form-control" required>
+                    <option value="">Seleccione un estado</option>
+                    <option value="activo">Activo</option>
+                    <option value="baja">Baja</option>
+                </select>
+                <span asp-validation-for="estado_sucursal" class="error-validacion"></span>
+            </div>
+        </div>
+
+        <div class="botones">
+            <button type="submit" class="btn-guardar">Crear</button>
+            <button type="button" class="btn-cancelar btn-outline-danger" id="btnCancelarCrearSucursal">Cancelar</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.11/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        // Esta función cierra cualquier modal abierto
+        function cerrarModal() {
+            $('.modal').hide();
+            $('.modal .modal-content').html('');
+        }
+
+        // Botón cancelar
+        $(document).on('click', '#btnCancelarCrearSucursal', function () {
+            cerrarModal();
+        });
+
+        $(document).ready(function () {
+            $('#formCrearSucursal').on('submit', function (e) {
+                e.preventDefault();
+
+                var $form = $(this);
+                var actionUrl = $form.attr('action');
+
+                $.ajax({
+                    url: actionUrl,
+                    method: 'POST',
+                    data: $form.serialize(),
+                    success: function (response) {
+                        if (response.success) {
+                            cerrarModal();
+                            $('#mensajeExitoSucursal').text(response.message).fadeIn();
+                            setTimeout(() => $('#mensajeExitoSucursal').fadeOut(), 4000);
+                            location.reload();
+                        } else {
+                            $('#contenidoModalCrearSucursal').html(response);
+                        }
+                    },
+                    error: function (xhr) {
+                        $('#contenidoModalCrearSucursal').html(xhr.responseText);
+                    }
+                });
+            });
+        });
+    </script>
+
+}

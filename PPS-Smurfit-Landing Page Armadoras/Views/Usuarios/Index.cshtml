@@ -1,0 +1,118 @@
+﻿@model IEnumerable<PPS_Smurfit_Landing_Page_Armadoras.Managers.Entidades.Usuario>
+@using System.Security.Claims
+
+@{
+    ViewData["Title"] = "Gestión de Usuarios";
+    var legajoSesion = User.FindFirst(ClaimTypes.SerialNumber)?.Value;
+    int.TryParse(legajoSesion, out int legajoActual);
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/indexclientes.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.css" />
+    <link rel="stylesheet" href="~/css/abmUsuarios.css" />
+}
+
+<div class="header-container">
+    <h2 class="titulo-vidrio">@ViewData["Title"]</h2>
+</div>
+
+<div class="contenedor-botones-superior">
+    <a href="javascript:void(0);" id="btnAbrirModalCrear" class="btn-agregar">
+        <span class="btn-icon">+</span> Crear Nuevo Usuario
+    </a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success-custom" role="alert" id="alert-success"
+         style="margin: 2.5rem auto 1rem auto;
+                background-color: #d4edda; color: #155724;
+                border: 1px solid #c3e6cb; padding: 15px 20px;
+                border-radius: 8px; text-align: center;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                transition: opacity 1s ease;">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger-custom" role="alert" id="alert-error"
+         style="margin: 2.5rem auto 1rem auto;
+                background-color: #f8d7da; color: #721c24;
+                border: 1px solid #f5c6cb; padding: 15px 20px;
+                border-radius: 8px; text-align: center;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                transition: opacity 1s ease;">
+        @TempData["Error"]
+    </div>
+}
+
+<div class="tabla-scroll-container">
+    <table class="tabla-elegante" id="tablaUsuarios">
+        <thead>
+            <tr>
+                <th>Legajo</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Email</th>
+                <th>Rol</th>
+                <th>Fecha Alta</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var usuario in Model)
+            {
+                <tr>
+                    <td class="text-truncate" data-label="Legajo">@usuario.numero_legajo</td>
+                    <td class="text-truncate" data-label="Nombre">@usuario.nombre_usuario</td>
+                    <td class="text-truncate" data-label="Apellido">@usuario.apellido_usuario</td>
+                    <td class="text-truncate" data-label="Email">@usuario.email</td>
+                    <td class="text-truncate" data-label="Rol">@usuario.rol</td>
+                    <td class="text-truncate" data-label="Fecha Alta">@usuario.fecha_alta.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td data-label="Acciones">
+                        <div class="acciones-btns">
+                            <a href="javascript:void(0);" class="btn-modificar btn-sm" data-legajo="@usuario.numero_legajo">Modificar</a>
+
+                            @if (usuario.numero_legajo != legajoActual)
+                            {
+                                <a href="javascript:void(0);" class="btn-eliminar btn-sm" data-legajo="@usuario.numero_legajo">Eliminar</a>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div id="modalCrearUsuario" class="modal-custom" style="display: none;">
+    <div class="modal-content-custom">
+        <span class="modal-close" id="btnCerrarModalCrear">&times;</span>
+        <div id="contenidoModalCrear"></div>
+    </div>
+</div>
+
+<div id="modalModificarUsuario" class="modal-custom" style="display: none;">
+    <div class="modal-content-custom">
+        <span class="modal-close" id="btnCerrarModalModificar">&times;</span>
+        <div id="contenidoModalModificar"></div>
+    </div>
+</div>
+
+<div id="modalEliminarUsuario" class="modal-custom" style="display: none;">
+    <div class="modal-content-custom">
+        <span class="modal-close" id="btnCerrarModalEliminar">&times;</span>
+        <div id="contenidoModalEliminar"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
+    <script src="~/js/indexUsuarios.js" asp-append-version="true"></script>
+    <script src="~/js/alertas.js" asp-append-version="true"></script>
+}
+

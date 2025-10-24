@@ -1,0 +1,351 @@
+﻿@model dynamic
+@{
+    ViewData["Title"] = "Dashboard de Equipos";
+}
+<link rel="stylesheet" href="~/css/monitor.css">
+
+<div class="main-container">
+    <!-- Posición 1: Últimas Visitas (superior izquierda) -->
+    <div class="side-box history-box ultimas-visitas-box">
+        <div class="box-header">
+            <div class="box-title">Últimas Visitas</div>
+        </div>
+        <div class="history-list" id="historyList">
+            <div class="empty-state">Cargando visitas...</div>
+        </div>
+    </div>
+
+    <!-- Posición 2: Últimas 10 Visitas (superior e inferior derecha - spanning 3 rows) -->
+    <div class="side-box tabla-box ultimas-diez-visitas-box">
+        <div class="box-header">
+            <div class="box-title">Últimas 10 Visitas</div>
+        </div>
+        <div class="table-container">
+            <table id="ultimasDiezVisitasTable">
+                <thead>
+                    <tr>
+                        <th>Empaque</th>
+                        <th>Serie</th>
+                        <th>Marca</th>
+                        <th>Modelo</th>
+                        <th>Mecánico</th>
+                        <th>Neumático</th>
+                        <th>Electrónico</th>
+                        <th>Fecha Fin</th>
+                        <th>Próx PM</th>
+                    </tr>
+                </thead>
+                <tbody id="ultimasDiezVisitasList">
+                    <tr><td colspan="9" class="empty-state">Cargando datos...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Posición 3: Estado General de los Equipos - CON WRAPPER AGREGADO -->
+    <div class="side-box chart-box estado-equipos-box">
+        <div class="box-header">
+            <div class="live-indicator"></div>
+            <div class="box-title">Estado General De Los Equipos</div>
+        </div>
+        <div class="chart-container">
+            <!-- Wrapper para el canvas -->
+            <div class="chart-wrapper">
+                <canvas id="pieChart"></canvas>
+            </div>
+            <!-- Información lateral -->
+            <div class="chart-info">
+                <div class="chart-info-item activo">
+                    <span class="chart-info-label">Activo</span>
+                    <span class="chart-info-value" id="activo-count">0</span>
+                </div>
+                <div class="chart-info-item baja">
+                    <span class="chart-info-label">Baja</span>
+                    <span class="chart-info-value" id="baja-count">0</span>
+                </div>
+                <div class="chart-info-item backup">
+                    <span class="chart-info-label">Back-up</span>
+                    <span class="chart-info-value" id="backup-count">0</span>
+                </div>
+                <div class="chart-info-item taller">
+                    <span class="chart-info-label">Taller</span>
+                    <span class="chart-info-value" id="taller-count">0</span>
+                </div>
+            </div>
+        </div>
+        <!-- Leyenda oculta por CSS -->
+        <div class="chart-legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #27ae60;"></div>
+                <span>Activo</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #e74c3c;"></div>
+                <span>Baja</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #f39c12;"></div>
+                <span>Back-up</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #3498db;"></div>
+                <span>Taller</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Posición 4: Visitas Próximas (inferior izquierda) -->
+    <div class="side-box history-box proximas-visitas-box">
+        <div class="box-header">
+            <div class="box-title">Visitas Próximas</div>
+        </div>
+        <div class="history-list" id="proximasVisitasList">
+            <div class="empty-state">Cargando próximas visitas...</div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script>
+        const ctx = document.getElementById('pieChart').getContext('2d');
+        let pieChart = new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['Activo', 'Baja', 'Back-up', 'Taller'],
+                datasets: [{
+                    data: [0, 0, 0, 0],
+                    backgroundColor: ['#27ae60', '#e74c3c', '#f39c12', '#3498db'],
+                    borderWidth: 2,
+                    borderColor: 'rgba(255, 255, 255, 0.2)',
+                    hoverBorderWidth: 3,
+                    hoverBorderColor: '#ffffff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,   //true en lugar de false
+                aspectRatio: 1,              //Forzar aspecto 1:1 para círculo perfecto
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        titleColor: '#ffffff',
+                        bodyColor: '#ffffff',
+                        borderColor: 'rgba(255, 255, 255, 0.2)',
+                        borderWidth: 1,
+                        cornerRadius: 8,
+                        callbacks: {
+                            label: function(context) {
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                if (total === 0) return `${context.label}: 0 (0%)`;
+                                const percentage = Math.round((context.parsed / total) * 100);
+                                return `${context.label}: ${context.parsed} (${percentage}%)`;
+                            }
+                        }
+                    }
+                },
+                animation: {
+                    animateScale: true,
+                    animateRotate: true
+                }
+            }
+        });
+
+        function updateLiveData() {
+            fetch('/Monitor/GetEstadosMaquinas')
+                .then(response => response.json())
+                .then(data => {
+                    pieChart.data.labels = data.labels;
+                    pieChart.data.datasets[0].data = data.data;
+                    pieChart.update('none');
+
+                    // Actualizar los contadores en la nueva sección de información
+                    const labels = data.labels || ['Activo', 'Baja', 'Back-up', 'Taller'];
+                    const values = data.data || [0, 0, 0, 0];
+
+                    // Mapear los datos a los elementos correspondientes
+                    for (let i = 0; i < labels.length; i++) {
+                        const label = labels[i].toLowerCase();
+                        let elementId = '';
+
+                        switch(label) {
+                            case 'activo':
+                                elementId = 'activo-count';
+                                break;
+                            case 'baja':
+                                elementId = 'baja-count';
+                                break;
+                            case 'back-up':
+                            case 'backup':
+                                elementId = 'backup-count';
+                                break;
+                            case 'taller':
+                                elementId = 'taller-count';
+                                break;
+                        }
+
+                        const element = document.getElementById(elementId);
+                        if (element) {
+                            element.textContent = values[i] || 0;
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al actualizar datos:', error);
+                });
+        }
+
+        function updateUltimasVisitas() {
+            fetch('/Monitor/GetUltimasVisitas')
+                .then(response => response.json())
+                .then(data => {
+                    const historyList = document.querySelector('#historyList');
+                    historyList.innerHTML = '';
+
+                    if (data.length === 0) {
+                        historyList.innerHTML = '<div class="empty-state">No hay visitas recientes</div>';
+                        return;
+                    }
+
+                    data.forEach(item => {
+                        const statusIcon = item.asistencia === 'visita' ? '✅' : item.asistencia === 'remoto' ? '🔧' : '🛠️';
+                        const historyItem = document.createElement('div');
+                        historyItem.className = 'history-item';
+                        historyItem.innerHTML = `
+                            <div class="history-item-header">
+                                <div class="history-item-title">Serie: ${item.serie}</div>
+                                <div class="history-item-status">
+                                    <span>${statusIcon}</span>
+                                    <span>${item.asistencia}</span>
+                                </div>
+                            </div>
+                            <div class="history-item-details">
+                                <div><strong>Fecha:</strong> ${new Date(item.finalizacion).toLocaleDateString('es-ES')}</div>
+                                <div><strong>Empaque:</strong> ${item.empaque || 'N/A'}</div>
+                                <div><strong>Estados:</strong></div>
+                                <div>Mecánico: ${item.estado_mecanico}% | Neumático: ${item.estado_neumatico}% | Electrónico: ${item.estado_electronico}%</div>
+                            </div>
+                        `;
+                        historyList.appendChild(historyItem);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error al actualizar visitas:', error);
+                    document.querySelector('#historyList').innerHTML = '<div class="empty-state">Error al cargar datos</div>';
+                });
+        }
+
+        function updateProximasVisitas() {
+            fetch('/Monitor/GetProximasVisitas')
+                .then(response => response.json())
+                .then(data => {
+                    const proximasList = document.querySelector('#proximasVisitasList');
+                    proximasList.innerHTML = '';
+
+                    if (data.length === 0) {
+                        proximasList.innerHTML = '<div class="empty-state">No hay visitas próximas</div>';
+                        return;
+                    }
+
+                    data.forEach(item => {
+                        const daysDiff = Math.ceil((new Date(item.prox_pm) - new Date()) / (1000 * 60 * 60 * 24));
+
+                        let urgencyColor, urgencyText;
+                        if (daysDiff <= 0) {
+                            urgencyColor = '#e74c3c';
+                            urgencyText = '⚠️ Vencida';
+                        } else if (daysDiff <= 1) {
+                            urgencyColor = '#e74c3c';
+                            urgencyText = '🔴 Mañana';
+                        } else if (daysDiff <= 7) {
+                            urgencyColor = '#f39c12';
+                            urgencyText = `🟡 ${daysDiff} días`;
+                        } else {
+                            urgencyColor = '#27ae60';
+                            urgencyText = `🟢 ${daysDiff} días`;
+                        }
+
+                        const historyItem = document.createElement('div');
+                        historyItem.className = 'history-item';
+                        historyItem.innerHTML = `
+                            <div class="history-item-header">
+                                <div class="history-item-title">Serie: ${item.serie}</div>
+                                <div class="history-item-status" style="background-color: ${urgencyColor}; color: white;">
+                                    <span>${urgencyText}</span>
+                                </div>
+                            </div>
+                            <div class="history-item-details">
+                                <div><strong>Fecha PM:</strong> ${new Date(item.prox_pm).toLocaleDateString('es-ES')}</div>
+                                <div><strong>Empaque:</strong> ${item.empaque || 'N/A'}</div>
+                            </div>
+                        `;
+                        proximasList.appendChild(historyItem);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error al actualizar visitas próximas:', error);
+                    document.querySelector('#proximasVisitasList').innerHTML = '<div class="empty-state">Error al cargar datos</div>';
+                });
+        }
+
+        function updateUltimasDiezVisitas() {
+            fetch('/Monitor/GetUltimasDiezVisitas')
+                .then(response => response.json())
+                .then(data => {
+                    const ultimasDiezList = document.querySelector('#ultimasDiezVisitasList');
+                    ultimasDiezList.innerHTML = '';
+
+                    if (data.length === 0) {
+                        ultimasDiezList.innerHTML = '<tr><td colspan="9" class="empty-state">No hay visitas recientes</td></tr>';
+                        return;
+                    }
+
+                    data.forEach(item => {
+                        const mecanicoColor = getColor(item.estado_mecanico);
+                        const neumaticoColor = getColor(item.estado_neumatico);
+                        const electronicoColor = getColor(item.estado_electronico);
+
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${item.empaque}</td>
+                            <td>${item.serie}</td>
+                            <td>${item.marca}</td>
+                            <td>${item.modelo}</td>
+                            <td><div class="status-dot" style="background-color: ${mecanicoColor};"></div></td>
+                            <td><div class="status-dot" style="background-color: ${neumaticoColor};"></div></td>
+                            <td><div class="status-dot" style="background-color: ${electronicoColor};"></div></td>
+                            <td>${new Date(item.finalizacion).toLocaleDateString('es-ES')}</td>
+                            <td>${new Date(item.prox_pm).toLocaleDateString('es-ES')}</td>
+                        `;
+                        ultimasDiezList.appendChild(row);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error al actualizar últimas 10 visitas:', error);
+                    document.querySelector('#ultimasDiezVisitasList').innerHTML = '<tr><td colspan="9" class="empty-state">Error al cargar datos</td></tr>';
+                });
+        }
+
+        function getColor(value) {
+            if (value >= 0 && value <= 33) return '#e74c3c';
+            else if (value >= 34 && value <= 66) return '#FFC107';
+            else if (value >= 67 && value <= 100) return '#27ae60';
+            else return '#6c757d';
+        }
+
+        // Inicialización
+        updateLiveData();
+        updateUltimasVisitas();
+        updateProximasVisitas();
+        updateUltimasDiezVisitas();
+
+        // Actualización automática cada 5 segundos
+        setInterval(updateLiveData, 5000);
+        setInterval(updateUltimasVisitas, 5000);
+        setInterval(updateProximasVisitas, 5000);
+        setInterval(updateUltimasDiezVisitas, 5000);
+    </script>
+}

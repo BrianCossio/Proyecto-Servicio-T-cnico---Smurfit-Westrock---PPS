@@ -1,0 +1,207 @@
+﻿@model List<PPS_Smurfit_Landing_Page_Armadoras.Managers.ModelFactories.SucursalClienteVM>
+
+@{
+    ViewData["Title"] = "Sucursales del Cliente";
+    string cuit = ViewBag.cuit;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.css" />
+    <link rel="stylesheet" href="~/css/modalesABMclienteSucursal.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/indexclientes.css" asp-append-version="true" />
+}
+
+<div class="main-container">
+
+    <div class="header-container">
+        <h2 class="titulo-vidrio">@ViewData["Title"]</h2>
+    </div>
+
+    <div id="mensajeExitoSucursal" class="alert alert-success" style="display: none; margin:2rem auto; max-width: 600px;"></div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success-custom" role="alert" id="success-message"
+             style="margin: 2.5rem auto 1rem auto;
+                    background-color: #d4edda; color: #155724;
+                    border: 1px solid #c3e6cb; padding: 15px 20px;
+                    border-radius: 8px; text-align: center;
+                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                    transition: opacity 1s ease;">
+            @TempData["Success"]
+        </div>
+    }
+
+    <div class="boton-container">
+        <a href="javascript:void(0);" id="btnAbrirModalCrearSucursal" class="btn-agregar">
+            <span class="btn-icon">+</span> Crear Sucursal
+        </a>
+        <a asp-action="IndexSoloClientes" class="btn-volver">Volver a Clientes</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning-custom" role="alert">
+            No se encontraron sucursales para mostrar.
+        </div>
+    }
+    else
+    {
+        <div class="tabla-scroll-container">
+            <table class="tabla-elegante" id="tablaSoloSucursales">
+                <thead>
+                    <tr>
+                        <th>Ubicación</th>
+                        <th>Provincia</th>
+                        <th>Planta</th>
+                        <th>Mercado</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var sucursal in Model)
+                    {
+                        <tr>
+                            <td>@sucursal.ubicacion</td>
+                            <td>@sucursal.provincia</td>
+                            <td>@sucursal.planta</td>
+                            <td>@sucursal.mercado</td>
+                            <td>@sucursal.estado_sucursal</td>
+                            <td>
+                                <div class="acciones-btns">
+                                    <a href="javascript:void(0);"
+                                       onclick="abrirModalEditarSucursal('@Url.Action("EditarSoloSucursal", new { idSucursal = sucursal.id_sucursal })')"
+                                       class="btn-modificar btn-sm">Modificar</a>
+
+                                    <form asp-action="CambiarEstadoSucursal" method="post" style="display:inline;" class="form-cambiar-estado" data-idsucursal="@sucursal.id_sucursal" data-nuevoestado="@(sucursal.estado_sucursal == "activo" ? "baja" : "activo")">
+                                        <input type="hidden" name="idSucursal" value="@sucursal.id_sucursal" />
+                                        <input type="hidden" name="cuit" value="@sucursal.cuit" />
+                                        <input type="hidden" name="nuevoEstado" value="@(sucursal.estado_sucursal == "activo" ? "baja" : "activo")" />
+                                        <button type="button" class="@(sucursal.estado_sucursal == "activo" ? "btn-eliminar" : "btn-activar") btn-sm btn-confirmar-cambio-estado">
+                                            @(sucursal.estado_sucursal == "activo" ? "Desactivar" : "Activar")
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<!-- Modal confirmación -->
+<div id="modalConfirmacion" class="modal-custom" style="display:none;">
+    <div class="modal-content-custom" style="max-width: 400px; padding: 20px;">
+        <p id="mensajeConfirmacion" style="font-size: 16px; margin-bottom: 20px; color: #e0e0e0;"></p>
+        <div style="text-align: right;">
+            <button id="btnConfirmarConfirmacion" class="btn-guardar">Confirmar</button>
+            <button id="btnCancelarConfirmacion" class="btn-cancelar" style="margin-right: 10px;">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal crear -->
+<div id="modalCrearSucursal" class="modal-custom" style="display:none;">
+    <div class="modal-content-custom">
+        <span class="modal-close" id="btnCerrarModalCrearSucursal">&times;</span>
+        <div id="contenidoModalCrearSucursal"></div>
+    </div>
+</div>
+
+<!-- Modal editar -->
+<div id="modalEditarSucursal" class="modal-custom" style="display:none;">
+    <div class="modal-content-custom">
+        <span class="modal-close" id="btnCerrarModalEditarSucursal">&times;</span>
+        <div id="contenidoModalEditarSucursal"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            var tabla = $('#tablaSoloSucursales').DataTable({
+                paging: false,
+                searching: true,
+                info: false,
+                lengthChange: false,
+                ordering: true,
+                order: [],
+                fixedHeader: true,
+                language: {
+                    url: "//cdn.datatables.net/plug-ins/2.3.2/i18n/es-ES.json"
+                },
+                dom: 't'
+            });
+
+            setTimeout(function () {
+                const msg = document.getElementById('success-message');
+                if (msg) {
+                    msg.style.transition = "opacity 1s ease";
+                    msg.style.opacity = 0;
+                    setTimeout(() => msg.style.display = "none", 1000);
+                }
+            }, 4000);
+
+            // Confirmación activar/desactivar
+            var formParaEnviar = null;
+
+            $(document).on('click', '.btn-confirmar-cambio-estado', function () {
+                const form = $(this).closest('form');
+                const nuevoEstado = form.data('nuevoestado');
+                $('#mensajeConfirmacion').text(`¿Estás seguro que querés cambiar el estado de la sucursal a "${nuevoEstado}"?`);
+                $('#modalConfirmacion').fadeIn();
+                formParaEnviar = form;
+            });
+
+            $('#btnCancelarConfirmacion').click(() => {
+                $('#modalConfirmacion').fadeOut();
+                formParaEnviar = null;
+            });
+
+            $('#btnConfirmarConfirmacion').click(() => {
+                if (formParaEnviar) {
+                    formParaEnviar.submit();
+                    formParaEnviar = null;
+                    $('#modalConfirmacion').fadeOut();
+                }
+            });
+
+            // Modal crear
+            $('#btnAbrirModalCrearSucursal').click(() => {
+                const url = '@Url.Action("CrearSoloSucursal", new { cuit = ViewBag.cuit })';
+                $('#contenidoModalCrearSucursal').load(url, () => {
+                    $('#modalCrearSucursal').show();
+                });
+            });
+
+            $('#btnCerrarModalCrearSucursal').click(() => {
+                $('#modalCrearSucursal').hide();
+                $('#contenidoModalCrearSucursal').html('');
+            });
+
+            $(document).on('click', '#btnCancelarCrearSucursal', function () {
+                $('#modalCrearSucursal').hide();
+                $('#contenidoModalCrearSucursal').html('');
+            });
+
+
+            // Modal editar
+            window.abrirModalEditarSucursal = function (url) {
+                $('#contenidoModalEditarSucursal').load(url, () => {
+                    $('#modalEditarSucursal').show();
+                });
+            };
+
+            $('#btnCerrarModalEditarSucursal').click(() => {
+                $('#modalEditarSucursal').hide();
+                $('#contenidoModalEditarSucursal').html('');
+            });
+        });
+    </script>
+}

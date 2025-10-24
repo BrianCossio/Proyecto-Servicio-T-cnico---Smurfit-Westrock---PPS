@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35931.197
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PPS-Smurfit.Web", "PPS-Smurfit-Landing Page Armadoras\PPS-Smurfit.Web.csproj", "{E92C6240-46FE-409D-8E25-3C4CE97B629B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PPS-Smurfit.Managers", "PPS-Smurfit-Landing Page Armadoras.Managers\PPS-Smurfit.Managers.csproj", "{E3AD976D-0024-4F81-AC7E-5994B6CD6ED0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E92C6240-46FE-409D-8E25-3C4CE97B629B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E92C6240-46FE-409D-8E25-3C4CE97B629B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E92C6240-46FE-409D-8E25-3C4CE97B629B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E92C6240-46FE-409D-8E25-3C4CE97B629B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E3AD976D-0024-4F81-AC7E-5994B6CD6ED0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E3AD976D-0024-4F81-AC7E-5994B6CD6ED0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E3AD976D-0024-4F81-AC7E-5994B6CD6ED0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E3AD976D-0024-4F81-AC7E-5994B6CD6ED0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B443A575-B659-4F3D-9098-C6AED4DEEAA1}
+	EndGlobalSection
+EndGlobal

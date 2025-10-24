@@ -1,0 +1,201 @@
+﻿
+@model PPS_Smurfit_Landing_Page_Armadoras.Managers.ModelFactories.CrearHistorialVisitasVM
+
+@{
+
+    Layout = null;
+}
+
+<link rel="stylesheet" href="~/css/ventanasAbmUsuarios.css" />
+
+<div class="formulario-personalizado sin-padding">
+    <h2>@ViewData["Title"]  Crear Historial de Visita</h2>
+
+    @* Bloque para mostrar mensajes de éxito. *@
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            @TempData["Success"]
+        </div>
+    }
+
+    @* Bloque para mostrar errores de validación del modelo. *@
+    @if (ViewData.ModelState.Any(x => x.Value.Errors.Any()))
+    {
+        <div class="alert alert-danger" role="alert">
+            <ul>
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+        </div>
+    }
+
+    <form asp-action="CrearHistorialVisita" method="post" id="formCrearHistorial">
+        @* Token anti-falsificación para proteger el formulario. *@
+        @Html.AntiForgeryToken()
+
+        <div class="form-columns">
+            @* --- Campos del formulario --- *@
+            <div class="grupo-campo">
+                <label asp-for="HistorialVisita.empaque" class="form-label">Empaque</label>
+                <select asp-for="HistorialVisita.empaque" id="empaque" class="form-control" required>
+                    <option value="">Seleccione un empaque</option>
+                    @foreach (var empaque in Model.Empaques)
+                    {
+                        <option value="@empaque">@empaque</option>
+                    }
+                </select>
+                <span asp-validation-for="HistorialVisita.empaque" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="HistorialVisita.serie" class="form-label">Serie</label>
+                <select asp-for="HistorialVisita.serie" id="serie" class="form-control" required>
+                    <option value="">Seleccione una serie</option>
+                </select>
+                <span asp-validation-for="HistorialVisita.serie" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="HistorialVisita.marca" class="form-label">Marca</label>
+                <input asp-for="HistorialVisita.marca" id="marca" class="form-control" readonly required />
+                <span asp-validation-for="HistorialVisita.marca" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="HistorialVisita.modelo" class="form-label">Modelo</label>
+                <input asp-for="HistorialVisita.modelo" id="modelo" class="form-control" readonly required />
+                <span asp-validation-for="HistorialVisita.modelo" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="HistorialVisita.estado" class="form-label">Producción</label>
+                <input asp-for="HistorialVisita.estado" id="produccion" class="form-control" type="number" step="1" min="0" required />
+                <span asp-validation-for="HistorialVisita.estado" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="HistorialVisita.asistencia" class="form-label">Asistencia</label>
+                <select asp-for="HistorialVisita.asistencia" class="form-control" required>
+                    <option value="">Seleccione una opción</option>
+                    @foreach (var asistencia in Model.Asistencias)
+                    {
+                        <option value="@asistencia">@asistencia</option>
+                    }
+                </select>
+                <span asp-validation-for="HistorialVisita.asistencia" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="HistorialVisita.tecnico" class="form-label">Técnico</label>
+                <select asp-for="HistorialVisita.tecnico" id="tecnico" class="form-control" required>
+                    <option value="">Seleccione un técnico</option>
+                    @foreach (var tecnico in Model.Tecnicos)
+                    {
+                        <option value="@tecnico">@tecnico</option>
+                    }
+                </select>
+                <span asp-validation-for="HistorialVisita.tecnico" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="HistorialVisita.tecnico1" class="form-label">Técnico 1</label>
+                <select asp-for="HistorialVisita.tecnico1" id="tecnico1" class="form-control">
+                    <option value="">Seleccione un técnico</option>
+                    @foreach (var tecnico in Model.Tecnicos)
+                    {
+                        <option value="@tecnico">@tecnico</option>
+                    }
+                </select>
+                <span asp-validation-for="HistorialVisita.tecnico1" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="HistorialVisita.tecnico2" class="form-label">Técnico 2</label>
+                <select asp-for="HistorialVisita.tecnico2" id="tecnico2" class="form-control">
+                    <option value="">Seleccione un técnico</option>
+                    @foreach (var tecnico in Model.Tecnicos)
+                    {
+                        <option value="@tecnico">@tecnico</option>
+                    }
+                </select>
+                <span asp-validation-for="HistorialVisita.tecnico2" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="HistorialVisita.tecnico3" class="form-label">Técnico 3</label>
+                <select asp-for="HistorialVisita.tecnico3" id="tecnico3" class="form-control">
+                    <option value="">Seleccione un técnico</option>
+                    @foreach (var tecnico in Model.Tecnicos)
+                    {
+                        <option value="@tecnico">@tecnico</option>
+                    }
+                </select>
+                <span asp-validation-for="HistorialVisita.tecnico3" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="HistorialVisita.finalizacion" class="form-label">Finalización</label>
+                <input asp-for="HistorialVisita.finalizacion" id="finalizacion" class="form-control" type="datetime-local" value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" required />
+                <span asp-validation-for="HistorialVisita.finalizacion" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="HistorialVisita.prox_pm" class="form-label">Próxima PM</label>
+                <input asp-for="HistorialVisita.prox_pm" id="prox_pm" class="form-control" type="datetime-local" readonly />
+                <span asp-validation-for="HistorialVisita.prox_pm" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="HistorialVisita.estado_mecanico" class="form-label">Estado Mecánico (0-100)</label>
+                <input asp-for="HistorialVisita.estado_mecanico" class="form-control" type="number" min="0" max="100" required />
+                <span asp-validation-for="HistorialVisita.estado_mecanico" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="HistorialVisita.estado_neumatico" class="form-label">Estado Neumático (0-100)</label>
+                <input asp-for="HistorialVisita.estado_neumatico" class="form-control" type="number" min="0" max="100" required />
+                <span asp-validation-for="HistorialVisita.estado_neumatico" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="HistorialVisita.estado_electronico" class="form-label">Estado Electrónico (0-100)</label>
+                <input asp-for="HistorialVisita.estado_electronico" class="form-control" type="number" min="0" max="100" required />
+                <span asp-validation-for="HistorialVisita.estado_electronico" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo" style="grid-column: 1 / -1;">
+                <label asp-for="HistorialVisita.descripcion" class="form-label">Descripción</label>
+                <textarea asp-for="HistorialVisita.descripcion" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="HistorialVisita.descripcion" class="error-validacion"></span>
+            </div>
+        </div>
+
+        @* Botones del formulario con el estilo del modal. *@
+        <div class="botones">
+            <button type="submit" class="btn-guardar">Guardar</button>
+            <button type="button" class="btn-cancelar btn-outline-danger" id="btnCancelarCrearHistorial">Cancelar</button>
+        </div>
+    </form>
+</div>
+
+@* Se incluyen los scripts de validación de ASP.NET Core. *@
+<partial name="_ValidationScriptsPartial" />
+
+<script>
+    $(document).ready(function () {
+
+        $(document).on('click', '#btnCancelarCrearHistorial', function () {
+            $('#modalCrearHistorial').hide();
+            $('#contenidoModalCrearHistorial').html('');
+        });
+
+        setTimeout(function () {
+            $(".alert-success").fadeOut("slow");
+        }, 4000);
+
+    });
+
+</script>

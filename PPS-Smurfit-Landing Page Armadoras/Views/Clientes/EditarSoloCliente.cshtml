@@ -1,0 +1,72 @@
+﻿@model PPS_Smurfit_Landing_Page_Armadoras.Managers.ModelFactories.ClienteVM
+
+@{
+    Layout = null;
+}
+
+<link rel="stylesheet" href="~/css/ventanasAbmUsuarios.css" />
+
+<div class="formulario-personalizado sin-padding">
+    <h2>Editar Cliente</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (ViewData.ModelState.ErrorCount > 0)
+    {
+        <div class="alert alert-danger" role="alert">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <p>@error.ErrorMessage</p>
+            }
+        </div>
+    }
+
+    <form asp-action="EditarCliente" method="post" id="formEditarCliente">
+        <input type="hidden" asp-for="cuit" />
+
+        <div class="form-columns">
+            <div class="grupo-campo">
+                <label asp-for="cuit" class="form-label">CUIT</label>
+                <input asp-for="cuit" class="form-control" readonly />
+                <span asp-validation-for="cuit" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="razon_social" class="form-label">Razón Social</label>
+                <input asp-for="razon_social" class="form-control" />
+                <span asp-validation-for="razon_social" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="nombre" class="form-label">Nombre</label>
+                <input asp-for="nombre" class="form-control" />
+                <span asp-validation-for="nombre" class="error-validacion"></span>
+            </div>
+        </div>
+
+        <div class="botones">
+            <button type="submit" class="btn-guardar">Guardar</button>
+            <button type="button" class="btn-cancelar btn-outline-danger" id="btnCancelarEditarCliente">Cancelar</button>
+        </div>
+    </form>
+</div>
+
+<partial name="_ValidationScriptsPartial" />
+
+<script>
+    // Botón cancelar cierra modal
+    $(document).on('click', '#btnCancelarEditarCliente', function () {
+        $('#modalEditarCliente').hide();
+        $('#contenidoModalEditar').html(''); // para cargar contenido AJAX
+    });
+
+    // Desaparece mensaje éxito automáticamente
+    setTimeout(function () {
+        $(".alert-success").fadeOut("slow");
+    }, 4000);
+</script>

@@ -1,0 +1,722 @@
+﻿/* Asegura que html y body ocupen el 100% de la altura del viewport */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Contenedor header */
+.header-container {
+    position: relative;
+    height: 50px;
+    margin-bottom: 3rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* Título estilo vidrio */
+.titulo-vidrio {
+    display: inline-block;
+    padding: 0.6rem 1.5rem;
+    background: linear-gradient(145deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.15));
+    border-radius: 16px;
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.25), inset 1px 1px 3px rgba(255, 255, 255, 0.15), inset -1px -1px 6px rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #000;
+    font-weight: 700;
+    font-size: 1.8rem;
+    user-select: none;
+    transform: translateY(16px);
+    font-family: "Segoe UI", "Roboto", sans-serif;
+}
+
+/* Contenedor del botón, debajo del título, alineado a la derecha */
+.boton-container-maquinas {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0.5rem 1.5rem 1rem 0;
+    flex-shrink: 0;
+}
+
+    /* Botón agregar - tipografía igual que el título y estilos mejorados */
+    .boton-container-maquinas > .btn-agregar {
+        font-size: 1.1rem;
+        padding: 0.25rem 0.6rem;
+        font-weight: 700;
+        font-family: "Segoe UI", "Roboto", sans-serif;
+        white-space: nowrap;
+        color: #fff;
+        background-color: #030754;
+        border: 2px solid transparent;
+        border-radius: 0.375rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: color 0.3s ease, box-shadow 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+/* Símbolo + dentro del botón */
+.btn-icon {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #1eff00;
+    user-select: none;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    top: -3px;
+}
+
+/* Hover del botón agregar */
+.boton-container-maquinas > .btn-agregar:hover {
+    color: #1eff00;
+    box-shadow: 0 6px 12px rgba(30, 255, 0, 0.8);
+}
+
+/* Contenedor principal para ocupar toda la altura disponible */
+.main-container {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.tabla-scroll-container {
+    max-height: calc(100vh - 160px);
+    overflow-y: auto;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    scrollbar-width: thin;
+    scrollbar-color: #030754 rgba(255, 255, 255, 0.3);
+    margin-bottom: 0;
+}
+
+    .tabla-scroll-container::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    .tabla-scroll-container::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+    }
+
+    .tabla-scroll-container::-webkit-scrollbar-thumb {
+        background-color: #030754;
+        border-radius: 8px;
+        border: 2px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 0 8px 2px rgba(63, 140, 255, 0.5);
+        transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .tabla-scroll-container::-webkit-scrollbar-thumb:hover {
+            background-color: #030754;
+            box-shadow: 0 0 12px 4px rgba(63, 140, 255, 0.9);
+        }
+
+.tabla-elegante {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    font-family: "Segoe UI", "Roboto", sans-serif;
+}
+
+    /* Estilos para encabezados */
+    .tabla-elegante thead th {
+        position: sticky;
+        top: 0;
+        background-color: #030754;
+        color: white;
+        text-align: center;
+        padding: 10px 12px;
+        z-index: 2;
+        border-bottom: 2px solid #030754;
+    }
+
+    /* Celdas */
+    .tabla-elegante td {
+        vertical-align: middle;
+        text-align: center;
+        padding: 10px 12px;
+        max-width: 180px;
+        white-space: normal;
+        word-wrap: break-word;
+        border-bottom: 1px solid rgba(3, 7, 84, 0.3);
+    }
+
+    .tabla-elegante tbody tr:nth-child(even) {
+        background-color: rgba(3, 7, 84, 0.05);
+    }
+
+    .tabla-elegante tbody tr:hover {
+        background-color: rgba(3, 7, 84, 0.15);
+        cursor: pointer;
+    }
+
+/* Texto truncado con puntos suspensivos */
+.text-truncate {
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Contenedor de botones acciones */
+.acciones-btns {
+    display: flex;
+    gap: 5px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+/* Botones acción - Unificado con estilos de indexclientes.css */
+.btn-accion,
+.btn-warning-custom,
+.btn-info-custom,
+.btn-modificar,
+.btn-baja,
+.btn-desasociar,
+.btn-taller {
+    white-space: nowrap;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+    border-radius: 0.25rem;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-family: "Segoe UI", "Roboto", sans-serif;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    user-select: none;
+    display: inline-block;
+    line-height: 1.5;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Estilos específicos para botones de acción */
+.btn-warning-custom {
+    background-color: #030754;
+}
+
+    .btn-warning-custom:hover {
+        border-color: #1eff00;
+        box-shadow: 0 0 8px 2px #1eff00;
+    }
+
+.btn-info-custom {
+    background-color: #6c757d;
+}
+
+    .btn-info-custom:hover {
+        background-color: #1eff00;
+        color: #000;
+        box-shadow: 0 0 8px 2px #1eff00;
+    }
+
+.btn-baja {
+    background-color: #3d0000;
+}
+
+    .btn-baja:hover {
+        background-color: #3d0000;
+        box-shadow: 0 0 10px 2px #ff1e1e;
+    }
+
+.btn-desasociar {
+    background-color: #6c757d;
+}
+
+    .btn-desasociar:hover {
+        background-color: #800020; /* Color bordó para el fondo */
+        color: #fff; /* Asegura que el texto sea blanco */
+        box-shadow: 0 0 8px 2px #800020; /* Sombra bordó */
+        border-color: #800020; /* Borde bordó */
+    }
+
+.btn-taller {
+    background-color: #003d00;
+}
+
+    .btn-taller:hover {
+        background-color: #003d00;
+        box-shadow: 0 0 10px 2px #00ff00;
+    }
+
+/* Alertas */
+.alert {
+    position: relative;
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 1rem;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    font-family: "Segoe UI", "Roboto", sans-serif;
+}
+
+.alert-success-custom {
+    color: #0f5132;
+    background-color: #d1e7dd;
+    border: 1px solid #badbcc;
+}
+
+.alert-warning-custom {
+    color: #664d03;
+    background-color: #fff3cd;
+    border: 1px solid #ffecb5;
+}
+
+.alert-danger-custom {
+    color: #842029;
+    background-color: #f8d7da;
+    border: 1px solid #f5c2c7;
+}
+
+/* Estilos para DataTables */
+table.dataTable thead th {
+    text-align: center !important;
+    position: relative;
+    padding-right: 30px !important;
+}
+
+    table.dataTable thead th .dt-column-order {
+        position: absolute !important;
+        right: 8px !important;
+        top: 50%;
+        transform: translateY(-50%);
+        margin-left: 0 !important;
+    }
+
+.tabla-scroll-container .dataTables_wrapper .dataTables_filter {
+    margin-bottom: 15px;
+    text-align: left !important;
+    padding-left: 10px;
+    float: none !important;
+    display: block !important;
+}
+
+    .tabla-scroll-container .dataTables_wrapper .dataTables_filter label {
+        font-family: "Segoe UI", "Roboto", sans-serif !important;
+        font-weight: 700 !important;
+        color: #030754 !important;
+        margin-right: 10px;
+    }
+
+    .tabla-scroll-container .dataTables_wrapper .dataTables_filter input {
+        padding: 6px 12px !important;
+        border: 2px solid #030754 !important;
+        border-radius: 8px !important;
+        font-size: 0.9rem !important;
+        width: 250px !important;
+        background-color: rgba(255, 255, 255, 0.9) !important;
+        backdrop-filter: blur(4px) !important;
+        -webkit-backdrop-filter: blur(4px) !important;
+        color: #030754 !important;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+    }
+
+        .tabla-scroll-container .dataTables_wrapper .dataTables_filter input:focus {
+            border-color: #1eff00 !important;
+            box-shadow: 0 0 8px 2px rgba(30, 255, 0, 0.5) !important;
+            outline: none !important;
+        }
+
+.tabla-scroll-container .dataTables_wrapper {
+    overflow-x: auto !important;
+}
+
+.tabla-elegante th.sorting::after,
+.tabla-elegante th.sorting_asc::after,
+.tabla-elegante th.sorting_desc::after {
+    content: '';
+    display: inline-block;
+    width: 0;
+    height: 0;
+    margin-left: 5px;
+    vertical-align: middle;
+    border: 4px solid transparent;
+}
+
+.tabla-elegante th.sorting_asc::after {
+    border-bottom: 4px solid #1eff00 !important;
+}
+
+.tabla-elegante th.sorting_desc::after {
+    border-top: 4px solid #1eff00 !important;
+}
+
+/* --- INICIO DE ESTILOS DE MODAL Y FORMULARIO DE VIDRIO (AÑADIDOS/MODIFICADOS) --- */
+
+/* Fondo del modal (la capa oscura que cubre toda la pantalla) */
+.custom-modal { /* Usamos custom-modal porque es la clase de tu modal en IndexMaquinasOnly.cshtml */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* MODIFICADO: Opacidad ajustada para el blur */
+    /* REMOVIDO: display: flex, justify-content, align-items */
+    padding: 0;
+    margin: 0;
+    z-index: 1000; /* Asegura que esté por encima de otros elementos */
+    backdrop-filter: blur(12px); /* MOVIDO AQUÍ: Efecto de desenfoque detrás del modal */
+    -webkit-backdrop-filter: blur(12px); /* MOVIDO AQUÍ: Compatibilidad con navegadores WebKit */
+}
+
+/* Caja del modal con estilo vidrio (el recuadro principal del modal) */
+.custom-modal-content { /* Usamos custom-modal-content porque es la clase de tu contenido modal en IndexMaquinasOnly.cshtml */
+    background: rgba(0, 0, 0, 0.6); /* Fondo oscuro semitransparente */
+    /* REMOVIDO: backdrop-filter y -webkit-backdrop-filter */
+    border-radius: 16px; /* Esquinas redondeadas */
+    max-width: 800px; /* Ancho máximo del modal */
+    width: 100%; /* Ocupa todo el ancho disponible hasta el max-width */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7); /* Sombra para dar profundidad */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Borde translúcido para efecto de brillo */
+    color: #e0e0e0; /* Color de texto general dentro del modal */
+    margin: 0;
+    padding: 0; /* Asegura que el padding del formulario lo maneje */
+    /* AÑADIDO: Posicionamiento absoluto para centrado robusto */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Cabecera del modal (para el título "Crear Nueva Máquina" y el botón de cerrar) */
+.custom-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 35px 15px 35px; /* Ajustado para coincidir con el padding del formulario */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3); /* Borde inferior translúcido */
+    margin-bottom: 0; /* Elimina margen inferior, el padding del formulario lo manejará */
+    color: #fff; /* Color del texto del encabezado */
+    font-size: 24px;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+    .custom-modal-header h5 {
+        margin: 0; /* Elimina el margen predeterminado del h5 */
+    }
+
+/* Botón de cerrar del modal */
+.custom-modal-close {
+    position: absolute;
+    top: 15px; /* espacio desde arriba, ajustalo si querés */
+    right: 15px; /* espacio desde la derecha */
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    z-index: 10; /* para que quede arriba */
+}
+
+    .custom-modal-close:hover,
+    .custom-modal-close:focus {
+        color: #fff; /* Color blanco al pasar el ratón */
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+
+/* Formulario con padding y estilo heredado (el contenedor del formulario en CrearMaquina.cshtml) */
+.formulario-personalizado {
+    background: transparent; /* Fondo transparente para que se vea el efecto de vidrio del modal-content-custom */
+    backdrop-filter: none; /* Elimina el desenfoque si lo tuviera el formulario directamente */
+    -webkit-backdrop-filter: none; /* Compatibilidad */
+    border-radius: 16px; /* Mantiene las esquinas redondeadas */
+    padding: 40px 35px; /* Espaciado interno del formulario */
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    box-shadow: none; /* Elimina sombras duplicadas */
+    border: none; /* Elimina bordes duplicados */
+    color: inherit; /* Hereda el color de texto del modal-content-custom */
+}
+
+    /* Título dentro del recuadro del formulario (ej. "Crear Nueva Máquina") */
+    .formulario-personalizado h2 {
+        /* Este h2 ya no es necesario si el título se maneja en custom-modal-header */
+        /* Si lo mantienes, asegúrate de que no duplique el título visualmente */
+        color: #fff;
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 24px;
+        font-weight: 700;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+    }
+
+/* Contenedor que limita las columnas del formulario */
+.form-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas de igual ancho */
+    gap: 20px; /* Espacio entre las columnas/campos */
+    max-width: 100%;
+    overflow: hidden;
+}
+
+/* --- ESTILOS DE GRUPOS DE CAMPOS (Label e Input/Select/Textarea) --- */
+
+/* Estilo general para cada grupo de campo */
+.grupo-campo {
+    display: flex;
+    flex-direction: column; /* Elementos apilados verticalmente */
+    margin-bottom: 12px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+    /* Estilo para el área de texto (textarea) */
+    .grupo-campo textarea {
+        padding: 8px 10px;
+        font-size: 14px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.3); /* Borde translúcido */
+        background-color: rgba(255, 255, 255, 0.1); /* Fondo ligeramente transparente */
+        color: #f0f0f0; /* Color de texto */
+        resize: vertical; /* Permite redimensionar verticalmente */
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        min-height: 80px; /* Altura mínima del textarea */
+    }
+
+/* Contenedor específico para la descripción (ocupa ambas columnas) */
+.descripcion-container {
+    grid-column: 1 / -1; /* Ocupa desde la primera hasta la última columna */
+    width: 100%;
+}
+
+    .descripcion-container textarea {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 80px;
+        resize: vertical;
+    }
+
+/* Estilo para las etiquetas (labels) de los campos */
+.grupo-campo label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: #cbd5e1; /* Color de texto de la etiqueta */
+}
+
+/* Estilo para los campos de entrada (input) y selectores (select) */
+.grupo-campo input,
+.grupo-campo select {
+    padding: 8px 10px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Borde translúcido */
+    color: #f0f0f0; /* Color de texto */
+    background-color: rgba(255, 255, 255, 0.1); /* Fondo para inputs/selects */
+    backdrop-filter: blur(5px); /* Desenfoque sutil para los campos */
+    -webkit-backdrop-filter: blur(5px); /* Compatibilidad */
+}
+
+    /* Estilo para las opciones dentro de los selectores */
+    .grupo-campo select option {
+        background-color: rgba(0, 0, 0, 0.45); /* Fondo oscuro para las opciones */
+        color: #f0f0f0; /* Color de texto de las opciones */
+    }
+
+    /* Estilo para el placeholder de los campos */
+    .grupo-campo input::placeholder,
+    .grupo-campo select::placeholder {
+        color: #aaa; /* Color del texto del placeholder */
+    }
+
+    /* Estilo cuando un campo está en foco (seleccionado) */
+    .grupo-campo input:focus,
+    .grupo-campo select:focus {
+        border-color: #7dd3fc; /* Borde celeste al enfocar */
+        outline: none;
+        background-color: rgba(255, 255, 255, 0.15); /* Fondo ligeramente más claro al enfocar */
+        color: #fff; /* Texto blanco al enfocar */
+    }
+
+/* Estilo para inputs de solo lectura */
+input[readonly] {
+    background-color: rgba(255, 255, 255, 0.05); /* Fondo más claro para campos de solo lectura */
+    cursor: not-allowed; /* Cursor de "no permitido" */
+    color: #ccc; /* Color de texto más claro */
+}
+
+/* --- ESTILOS DE VALIDACIÓN --- */
+
+/* Mensajes de error de validación */
+.error-validacion {
+    color: #f87171; /* Color rojo para los mensajes de error */
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+/* --- ESTILOS DE CAMPO DE ESTADO (centrado) --- */
+
+/* Contenedor del campo de estado (centrado) */
+.campo-centro {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centra horizontalmente el contenido */
+}
+
+    /* Etiqueta del campo de estado */
+    .campo-centro label {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 5px;
+        color: #cbd5e1;
+    }
+
+    /* Selector de estado */
+    .campo-centro select {
+        padding: 8px 10px;
+        font-size: 14px;
+        width: 60%; /* Ancho del selector */
+        min-width: 200px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background-color: rgba(0, 0, 0, 0.45); /* Fondo oscuro */
+        text-align: center;
+        color: #f0f0f0;
+        backdrop-filter: blur(5px);
+    }
+
+        /* Opciones del selector de estado */
+        .campo-centro select option {
+            background-color: rgba(0, 0, 0, 0.45);
+            color: #f0f0f0;
+        }
+
+            /* Estilo de las opciones al pasar el ratón o enfocar */
+            .campo-centro select option:hover,
+            .campo-centro select option:focus {
+                background-color: rgba(0, 0, 0, 0.6);
+                color: #38bdf8; /* Color celeste al enfocar/hover */
+            }
+
+/* --- ESTILOS DE BOTONES DEL FORMULARIO --- */
+
+/* Contenedor de los botones (centrados) */
+.botones {
+    display: flex;
+    justify-content: center; /* Centra los botones horizontalmente */
+    gap: 20px; /* Espacio entre los botones */
+    margin-top: 40px;
+}
+
+/* Botón "Guardar" o "Crear" con estilo vidrio y hover verde */
+.btn-guardar {
+    background-color: rgba(255, 255, 255, 0.15); /* Fondo ligeramente transparente */
+    border: 1.5px solid rgba(255, 255, 255, 0.4); /* Borde translúcido */
+    color: #e0e0e0; /* Color de texto */
+    padding: 0.5rem 1.4rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.2); /* Sombra sutil */
+    backdrop-filter: blur(5px); /* Desenfoque sutil */
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease; /* Transiciones suaves */
+    min-width: 120px;
+    text-align: center;
+}
+
+    /* Efecto hover para el botón "Guardar" */
+    .btn-guardar:hover {
+        background-color: rgba(255, 255, 255, 0.3); /* Fondo más transparente */
+        border-color: #1eff00; /* Borde verde */
+        color: #1eff00; /* Texto verde */
+        box-shadow: 0 0 12px #1eff00; /* Sombra verde */
+        transform: translateY(-1px); /* Ligero movimiento hacia arriba */
+    }
+
+/* Botón "Cancelar" con estilo vidrio y hover rojo */
+.btn-cancelar {
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    color: #e0e0e0;
+    padding: 0.5rem 1.4rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    min-width: 120px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+}
+
+    /* Efecto hover para el botón "Cancelar" */
+    .btn-cancelar:hover {
+        background-color: #dc3545; /* Fondo rojo */
+        border-color: #dc3545; /* Borde rojo */
+        color: white; /* Texto blanco */
+        box-shadow: 0 0 12px #dc3545; /* Sombra roja */
+        transform: translateY(-1px); /* Ligero movimiento hacia arriba */
+    }
+
+/* Botón "Volver" (si aplica, con estilo vidrio y hover celeste) */
+.btn-volver-izquierda {
+    background-color: rgba(0, 0, 0, 0.45);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    color: #e0e0e0;
+    padding: 0.6rem 1.6rem;
+    border-radius: 8px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.25s ease;
+    min-width: 140px;
+    text-align: center;
+}
+
+    /* Efecto hover para el botón "Volver" */
+    .btn-volver-izquierda:hover {
+        background-color: rgba(0, 0, 0, 0.65);
+        border-color: #38bdf8; /* Borde celeste */
+        color: #38bdf8; /* Texto celeste */
+        box-shadow: 0 0 16px #38bdf8; /* Sombra celeste */
+        transform: translateY(-1px); /* Ligero movimiento hacia arriba */
+    }
+
+/* --- RESPONSIVE (AJUSTES PARA PANTALLAS PEQUEÑAS) --- */
+
+/* Ajustes para pantallas con un ancho máximo de 640px (móviles) */
+@media (max-width: 640px) {
+    .botones {
+        flex-direction: column; /* Apila los botones verticalmente */
+        align-items: center; /* Centra los botones apilados */
+        gap: 10px;
+    }
+
+    .form-columns {
+        grid-template-columns: 1fr; /* Una sola columna para los campos */
+    }
+
+    .campo-centro select {
+        width: 100%; /* El selector de estado ocupa todo el ancho */
+    }
+}

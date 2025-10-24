@@ -1,0 +1,275 @@
+﻿@{
+    ViewData["Title"] = "Prueba de Mapa";
+}
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="~/css/mapatabla.css" />
+
+<style>
+    .search-results {
+        margin-bottom: 15px;
+        padding: 10px;
+        background: #f8f9fa;
+        border-radius: 5px;
+        font-size: 14px;
+        color: #6c757d;
+        border-left: 4px solid #007bff;
+        display: none;
+    }
+
+        .search-results.show {
+            display: block;
+        }
+
+    .table-container {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+
+    .highlighted-row {
+        background-color: #fff3cd !important;
+        border-left: 4px solid #ffc107;
+        transition: background-color 0.3s ease;
+    }
+</style>
+
+<div class="map-container">
+    <div id="map"></div>
+    <div class="table-container">
+        <!-- Indicador de resultados de búsqueda -->
+        <div id="searchResults" class="search-results"></div>
+
+        <table id="dataTable">
+            <thead>
+                <tr>
+                    <th>CUIT</th>
+                    <th>Empaque</th>
+                    <th>ID Sucursal</th>
+                    <th>Ciudad</th>
+                    <th>Provincia</th>
+                    <th>Máquinas</th>
+                    <th>Series</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const map = L.map('map').setView([-34.6037, -58.3816], 5);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+
+            L.Marker.prototype.options.icon = L.divIcon({
+                className: 'custom-marker',
+                iconSize: [10, 10],
+                html: '<div></div>'
+            });
+
+            const provinciaCoordenadas = {
+                "Buenos Aires": [-34.6037, -58.3816],
+                "Córdoba": [-31.4167, -64.1833],
+                "Entre Ríos": [-31.7333, -60.5167],
+                "Tucumán": [-26.8167, -65.2167],
+                "Tierra del Fuego": [-54.8000, -68.3000],
+                "Jujuy": [-24.1853, -65.2995],
+                "Río Negro": [-40.8167, -62.9833],
+                "Catamarca": [-28.4696, -65.7852],
+                "Chaco": [-27.4518, -59.0028],
+                "Chubut": [-43.3000, -65.1000],
+                "Corrientes": [-27.4697, -58.8293],
+                "Formosa": [-26.1775, -58.1727],
+                "La Pampa": [-36.6167, -64.2833],
+                "La Rioja": [-29.4135, -66.8557],
+                "Mendoza": [-32.8895, -68.8458],
+                "Misiones": [-27.3667, -55.9000],
+                "Neuquén": [-38.9516, -68.0591],
+                "Salta": [-24.7859, -65.4117],
+                "San Juan": [-31.5375, -68.5364],
+                "San Luis": [-33.3000, -66.3333],
+                "Santa Cruz": [-51.6227, -69.2181],
+                "Santa Fe": [-31.6333, -60.7000],
+                "Santiago del Estero": [-27.7833, -64.2667],
+            };
+
+            let markersLayer = L.layerGroup().addTo(map);
+            let allData = [];
+
+            const searchResults = document.getElementById('searchResults');
+            const tableBody = document.querySelector('#dataTable tbody');
+
+            // FUNCIÓN GLOBAL para que el navbar pueda llamarla
+            window.filterMapaData = function(searchTerm) {
+                const normalizedSearch = searchTerm.toLowerCase().trim();
+
+                if (normalizedSearch === '') {
+                    showAllData();
+                    hideSearchResults();
+                    return;
+                }
+
+                const filteredData = allData.filter(item => {
+                    const cuit = (item.cuit || '').toLowerCase();
+                    const nombre = (item.nombre || '').toLowerCase();
+                    const ciudad = (item.ubicacion || '').toLowerCase();
+                    const provincia = (item.provincia || '').toLowerCase();
+                    const idSucursal = (item.id_sucursal || '').toString().toLowerCase();
+                    const series = (item.series || '').toLowerCase();
+
+                    return cuit.includes(normalizedSearch) ||
+                           nombre.includes(normalizedSearch) ||
+                           ciudad.includes(normalizedSearch) ||
+                           provincia.includes(normalizedSearch) ||
+                           idSucursal.includes(normalizedSearch) ||
+                           series.includes(normalizedSearch);
+                });
+
+                updateTableAndMap(filteredData);
+                showSearchResults(filteredData.length, allData.length, searchTerm);
+            };
+
+            function showAllData() {
+                updateTableAndMap(allData);
+            }
+
+            function updateTableAndMap(dataToShow) {
+                tableBody.innerHTML = '';
+                markersLayer.clearLayers();
+
+                const validMarkers = [];
+
+                dataToShow.forEach((provincia) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${provincia.cuit || 'N/A'}</td>
+                        <td>${provincia.nombre || 'N/A'}</td>
+                        <td>${provincia.id_sucursal}</td>
+                        <td>${provincia.ubicacion || 'Sin ciudad'}</td>
+                        <td>${provincia.provincia}</td>
+                        <td>${provincia.cantidad_maquinas || 'N/A'}</td>
+                        <td>${provincia.series || 'N/A'}</td>
+                    `;
+
+                    if (provincia.lat != null && provincia.lon != null) {
+                        const marker = L.marker([provincia.lat, provincia.lon])
+                            .bindPopup(`<b>${provincia.provincia}</b><br>Ciudad: ${provincia.ubicacion || 'Sin ciudad'}<br>Cliente: ${provincia.nombre || 'N/A'}<br>CUIT: ${provincia.cuit || 'N/A'}<br>Máquinas: ${provincia.cantidad_maquinas || 'N/A'}<br>Series: ${provincia.series || 'N/A'}`);
+
+                        markersLayer.addLayer(marker);
+                        validMarkers.push([provincia.lat, provincia.lon]);
+
+                        row.addEventListener('click', () => {
+                            map.setView([provincia.lat, provincia.lon], 12);
+                            marker.openPopup();
+                            row.classList.add('highlighted-row');
+                            setTimeout(() => row.classList.remove('highlighted-row'), 2000);
+                        });
+                    }
+
+                    tableBody.appendChild(row);
+                });
+
+                if (validMarkers.length > 0 && dataToShow.length < allData.length) {
+                    map.fitBounds(validMarkers, { padding: [50, 50] });
+                }
+            }
+
+            function showSearchResults(showing, total, searchTerm) {
+                searchResults.innerHTML = `
+                    <strong>Búsqueda:</strong> "${searchTerm}" -
+                    <span class="badge bg-primary">${showing}</span> de <span class="badge bg-secondary">${total}</span> resultados encontrados
+                `;
+                searchResults.classList.add('show');
+            }
+
+            function hideSearchResults() {
+                searchResults.classList.remove('show');
+            }
+
+            async function procesarProvinciasConRetraso(provincias) {
+                for (let i = 0; i < provincias.length; i++) {
+                    const provincia = provincias[i];
+                    console.log(`Procesando sucursal ${i + 1}: ${provincia.ubicacion}, ${provincia.provincia}`);
+
+                    if (provincia.lat == null || provincia.lon == null) {
+                        const address = `${provincia.ubicacion}, ${provincia.provincia}, Argentina`;
+                        console.log(`Geocodificando: ${address}`);
+
+                        try {
+                            const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}&countrycodes=AR&limit=1`, {
+                                headers: { 'User-Agent': 'MapaMaquinas/1.0' }
+                            });
+                            const data = await response.json();
+
+                            let lat, lon;
+                            if (data.length > 0) {
+                                lat = parseFloat(data[0].lat);
+                                lon = parseFloat(data[0].lon);
+                                console.log(`Coordenadas obtenidas: ${lat}, ${lon}`);
+                            } else {
+                                console.warn(`No se encontraron coordenadas. Usando centro de provincia.`);
+                                [lat, lon] = provinciaCoordenadas[provincia.provincia] || [-34.6037, -58.3816];
+                            }
+
+                            provincia.lat = lat;
+                            provincia.lon = lon;
+
+                            await fetch('/Monitor/GuardarCoordenadas', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ id_sucursal: provincia.id_sucursal, lat, lon })
+                            });
+                        } catch (error) {
+                            console.error(`Error geocodificando ${address}:`, error);
+                            [provincia.lat, provincia.lon] = provinciaCoordenadas[provincia.provincia] || [-34.6037, -58.3816];
+                        }
+                    }
+
+                    const existingIndex = allData.findIndex(item => item.id_sucursal === provincia.id_sucursal);
+                    if (existingIndex !== -1) {
+                        allData[existingIndex] = provincia;
+                    }
+
+                    const navbarSearchInput = document.querySelector('.search-navbar-form input[name="query"]');
+                    if (navbarSearchInput && navbarSearchInput.value.trim() !== '') {
+                        window.filterMapaData(navbarSearchInput.value);
+                    }
+
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+                }
+            }
+
+            fetch('/Monitor/GetProvinciasConMaquinas')
+                .then(response => response.json())
+                .then(provincias => {
+                    console.log('Datos recibidos:', provincias);
+                    if (provincias.length === 0) {
+                        console.warn('No se encontraron provincias con máquinas.');
+                        return;
+                    }
+
+                    provincias.sort((a, b) => (a.cuit || '').localeCompare(b.cuit || ''));
+                    allData = [...provincias];
+                    showAllData();
+
+                    const aGeocodificar = provincias.filter(p => p.lat == null || p.lon == null);
+                    if (aGeocodificar.length > 0) {
+                        procesarProvinciasConRetraso(aGeocodificar);
+                    }
+
+                    const initialValidMarkers = provincias
+                        .filter(p => p.lat != null && p.lon != null)
+                        .map(p => [p.lat, p.lon]);
+
+                    if (initialValidMarkers.length > 0) {
+                        map.fitBounds(initialValidMarkers, { padding: [50, 50] });
+                    }
+                })
+                .catch(error => console.error('Error al obtener provincias:', error));
+        });
+    </script>
+}

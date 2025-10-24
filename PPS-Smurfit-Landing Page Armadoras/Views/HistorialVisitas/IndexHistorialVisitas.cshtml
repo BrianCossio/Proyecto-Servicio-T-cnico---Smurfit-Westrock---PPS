@@ -1,0 +1,127 @@
+﻿@model List<PPS_Smurfit_Landing_Page_Armadoras.Managers.ModelFactories.HistorialVisitasVM>
+
+@{
+    ViewData["Title"] = "Historial de Visitas";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.css" />
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success" role="alert" id="alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger" role="alert" id="alert-error">
+        @TempData["Error"]
+    </div>
+}
+
+<!-- Contenedor principal flexible -->
+<div class="main-container">
+    <div class="header-container">
+        <h2 class="titulo-vidrio">@ViewData["Title"]</h2>
+    </div>
+
+    <!-- Mantener la estructura original de botones -->
+    <div class="contenedor-botones-superior">
+        <a href="javascript:void(0);" id="btnAbrirModalCrear" class="btn-agregar">
+            <span class="btn-icon">+</span> Agregar Nuevo Elemento
+        </a>
+
+        <a href="@Url.Action("ExportToExcel", "HistorialVisitas")" class="btn-agregar">
+            <span class="btn-icon">⬇</span> Exportar a Excel
+        </a>
+    </div>
+
+    <div class="tabla-scroll-container">
+        <table class="tabla-elegante vidrio" id="tablaHistorial">
+            <thead>
+                <tr>
+                    <th>Empaque</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Serie</th>
+                    <th>Producción</th>
+                    <th>Asistencia</th>
+                    <th>Técnico</th>
+                    <th>Técnico 1</th>
+                    <th>Técnico 2</th>
+                    <th>Técnico 3</th>
+                    <th>Fecha Fin</th>
+                    <th>Prox PM</th>
+                    <th>Estado Mecánico</th>
+                    <th>Estado Neumático</th>
+                    <th>Estado Electrónico</th>
+                    <th>Descripción</th>
+                    @if (User.IsInRole("administrador"))
+                    {
+                        <th>Acciones</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    @foreach (var visita in Model)
+                    {
+                        <tr>
+                            <td data-label="Empaque">@(!string.IsNullOrEmpty(visita.empaque) ? visita.empaque : "-")</td>
+                            <td data-label="Marca">@(!string.IsNullOrEmpty(visita.marca) ? visita.marca : "-")</td>
+                            <td data-label="Modelo">@(!string.IsNullOrEmpty(visita.modelo) ? visita.modelo : "-")</td>
+                            <td data-label="Serie">@(!string.IsNullOrEmpty(visita.serie) ? visita.serie : "-")</td>
+                            <td data-label="Producción">@visita.estado</td>
+                            <td data-label="Asistencia">@(!string.IsNullOrEmpty(visita.asistencia) ? visita.asistencia : "-")</td>
+                            <td data-label="Técnico">@(!string.IsNullOrEmpty(visita.tecnico) ? visita.tecnico : "-")</td>
+                            <td data-label="Técnico 1">@(!string.IsNullOrEmpty(visita.tecnico1) ? visita.tecnico1 : "-")</td>
+                            <td data-label="Técnico 2">@(!string.IsNullOrEmpty(visita.tecnico2) ? visita.tecnico2 : "-")</td>
+                            <td data-label="Técnico 3">@(!string.IsNullOrEmpty(visita.tecnico3) ? visita.tecnico3 : "-")</td>
+                            <td data-label="Fecha Fin">@visita.finalizacion?.ToString("dd/MM/yyyy")</td>
+                            <td data-label="Prox PM">@visita.prox_pm.ToString("dd/MM/yyyy")</td>
+                            <td data-label="Estado Mecánico">@visita.estado_mecanico</td>
+                            <td data-label="Estado Neumático">@visita.estado_neumatico</td>
+                            <td data-label="Estado Electrónico">@visita.estado_electronico</td>
+                            <td data-label="Descripción">
+                                @(!string.IsNullOrEmpty(visita.descripcion)
+                                                        ? (visita.descripcion.Length > 50 ? visita.descripcion.Substring(0, 50) + "..." : visita.descripcion)
+                                                        : "-")
+                    </td>
+                    @if (User.IsInRole("administrador"))
+                            {
+                                <td data-label="Acciones">
+                                    <a href="javascript:void(0);" class="btn-modificar btn-sm" data-id="@visita.id">
+                                        Modificar
+                                    </a>
+                                </td>
+                            }
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <!-- Fila vacía con clase especial para mejor comportamiento con scroll -->
+                    <tr class="no-data">
+                        <td colspan="@(User.IsInRole("administrador") ? 17 : 16)" class="texto-centro">
+                            No hay registros de visitas.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.11/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/js/CrearHistorialVisita.js" asp-append-version="true"></script>
+    <script src="~/js/EditarHistorialVisita.js" asp-append-version="true"></script>
+    <script src="~/js/IndexHistorialVisitas.js" asp-append-version="true"></script>
+}

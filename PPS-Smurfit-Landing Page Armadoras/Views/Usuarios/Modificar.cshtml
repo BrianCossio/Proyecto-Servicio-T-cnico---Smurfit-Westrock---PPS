@@ -1,0 +1,73 @@
+﻿@model PPS_Smurfit_Landing_Page_Armadoras.Managers.Entidades.Usuario
+
+@{
+    Layout = null; 
+}
+
+<link rel="stylesheet" href="~/css/ventanasAbmUsuarios.css" /> 
+
+<div class="formulario-personalizado sin-padding">
+    <h2>Modificar Usuario</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (ViewData.ModelState.ErrorCount > 0)
+    {
+        <div class="alert alert-danger" role="alert">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <p>@error.ErrorMessage</p>
+            }
+        </div>
+    }
+    <form asp-action="Modificar" method="post" id="formModificarUsuario">
+        <input type="hidden" asp-for="numero_legajo" />
+
+        <div class="form-columns">
+            <div class="grupo-campo">
+                <label asp-for="numero_legajo" class="form-label">Legajo</label>
+                <input asp-for="numero_legajo" class="form-control" readonly />
+                <span asp-validation-for="numero_legajo" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="nombre_usuario" class="form-label">Nombre</label>
+                <input asp-for="nombre_usuario" class="form-control" />
+                <span asp-validation-for="nombre_usuario" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="apellido_usuario" class="form-label">Apellido</label>
+                <input asp-for="apellido_usuario" class="form-control" />
+                <span asp-validation-for="apellido_usuario" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="email" class="form-label">Email</label>
+                <input asp-for="email" class="form-control" />
+                <span asp-validation-for="email" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="rol" class="form-label">Rol</label>
+                <select asp-for="rol" class="grupo-campo-select">
+                    <option value="tecnico">Técnico</option>
+                    <option value="administrador">Administrador</option>
+                </select>
+                <span asp-validation-for="rol" class="error-validacion"></span>
+            </div>
+        </div>
+
+        <div class="botones">
+            <button type="submit" class="btn-guardar">Guardar</button>
+            <button type="button" class="btn-cancelar btn-outline-danger" id="btnCancelarModificar">Cancelar</button>
+        </div>
+    </form>
+</div>
+
+<partial name="_ValidationScriptsPartial" />

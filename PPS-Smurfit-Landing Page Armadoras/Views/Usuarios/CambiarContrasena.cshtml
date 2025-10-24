@@ -1,0 +1,54 @@
+﻿
+@{
+    Layout = null;
+    ViewData["Title"] = "Cambiar Contraseña";
+}
+
+<link rel="stylesheet" href="~/css/login.css" />
+
+<!-- Video de fondo -->
+<video class="video-fondo" autoplay muted loop playsinline>
+    <source src="~/video/fondoL.mp4" type="video/mp4" />
+    Tu navegador no soporta videos en HTML5.
+</video>
+
+<!-- Contenedor principal -->
+<div class="main-container">
+
+    <!-- Logo y eslogan arriba a la izquierda -->
+    <div class="branding">
+        <img src="/image/Logo Smurfit.png" alt="Logo" class="logo" />
+        <p class="slogan">
+            Soluciones inteligentes, impacto real en tus productos,<br>
+            en tus clientes y en el futuro del planeta.
+        </p>
+    </div>
+
+    <!-- Box centrado -->
+    <div class="center-wrapper">
+        <div class="login-container">
+            <h2>Cambiar Contraseña</h2>
+            <form asp-action="CambiarContrasena" method="post" autocomplete="off">
+                <label for="contrasenaActual">Contraseña actual:</label>
+                <input type="password" id="contrasenaActual" name="contrasenaActual" required />
+                <label for="nuevaContrasena">Nueva contraseña:</label>
+                <input type="password" id="nuevaContrasena" name="nuevaContrasena" required />
+                <label for="repetirContrasena">Repetir nueva contraseña:</label>
+                <input type="password" id="repetirContrasena" name="repetirContrasena" required />
+                <button type="submit">Guardar</button>
+            </form>
+            @if (ViewData.ModelState.ContainsKey("") && ViewData.ModelState[""].Errors.Any())
+            {
+                <p>@ViewData.ModelState[""].Errors[0].ErrorMessage</p>
+            }
+        </div>
+    </div>
+
+    <!-- Pie de página -->
+    <div class="login-footer text-center">
+        <a asp-controller="Login" asp-action="Privacidad" class="privacy-link button-link">Política de Privacidad</a>
+        <a asp-controller="Login" asp-action="Condiciones" class="privacy-link button-link">Condiciones de Servicio</a>
+        <div class="mt-2">&copy; 2025 Smurfit</div>
+    </div>
+
+</div>

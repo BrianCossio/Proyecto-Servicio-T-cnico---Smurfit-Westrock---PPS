@@ -1,0 +1,86 @@
+﻿@model PPS_Smurfit_Landing_Page_Armadoras.Managers.ModelFactories.ClienteVM
+@{
+    if (Context.Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+    {
+        Layout = null;
+    }
+    ViewData["Title"] = "Crear Cliente";
+}
+
+<link rel="stylesheet" href="~/css/ventanasAbmUsuarios.css" />
+
+<div class="formulario-personalizado sin-padding">
+    <h2>@ViewData["Title"]</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (ViewData.ModelState.ErrorCount > 0)
+    {
+        <div class="alert alert-danger" role="alert">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <p>@error.ErrorMessage</p>
+            }
+        </div>
+    }
+
+    <form asp-action="CrearCliente" method="post" id="formCrearCliente">
+        <div class="form-columns">
+            <div class="grupo-campo">
+                <label asp-for="cuit" class="form-label">CUIT</label>
+                <input asp-for="cuit" class="form-control" required
+                       pattern="[0-9]{10,11}" maxlength="11" minlength="10"
+                       title="El CUIT debe tener entre 10 y 11 dígitos numéricos" />
+                <span asp-validation-for="cuit" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="razon_social" class="form-label">Razón Social</label>
+                <input asp-for="razon_social" class="form-control" />
+                <span asp-validation-for="razon_social" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="nombre" class="form-label">Nombre</label>
+                <input asp-for="nombre" class="form-control" required />
+                <span asp-validation-for="nombre" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="estado_cliente" class="form-label">Estado</label>
+                <select asp-for="estado_cliente" class="form-control" required>
+                    <option value="">Seleccione un estado</option>
+                    <option value="activo">Activo</option>
+                    <option value="inactivo">Inactivo</option>
+                </select>
+                <span asp-validation-for="estado_cliente" class="error-validacion"></span>
+            </div>
+
+        </div>
+
+        <div class="botones">
+            <button type="submit" class="btn-guardar">Crear</button>
+            <button type="button" class="btn-cancelar btn-outline-danger" id="btnCancelarCrearCliente">Cancelar</button>
+        </div>
+    </form>
+</div>
+
+<partial name="_ValidationScriptsPartial" />
+
+<script>
+    // Botón cancelar cierra modal (asumiendo que el modal es controlado desde afuera)
+    $(document).on('click', '#btnCancelarCrearCliente', function () {
+        $('#modalCrearCliente').hide();
+        $('#contenidoModalCrear').html('');
+    });
+
+    // Desaparece mensaje éxito automáticamente
+    setTimeout(function () {
+        $(".alert-success").fadeOut("slow");
+    }, 4000);
+</script>

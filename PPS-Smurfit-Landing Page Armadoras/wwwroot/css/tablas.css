@@ -1,0 +1,513 @@
+﻿/* ------------------------ */
+/* Modelo de cajas y reset  */
+/* ------------------------ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Sin márgenes en html y body, altura completa */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* ------------------------ */
+/* Estilos generales de body */
+/* ------------------------ */
+body {
+    font-family: 'Inter', sans-serif;
+    color: #333;
+    background: url('/image/logosombra.png') center center / cover no-repeat fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-top: 80px;
+}
+
+/* ------------------------ */
+/* Estilo de la barra header */
+/* ------------------------ */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #030754;
+    color: white;
+    z-index: 100000;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    margin: 0;
+    top: 0;
+    left: 0;
+}
+
+/* Asegura que todo el ancho se use */
+.tabla-wrapper {
+    width: 100vw;
+    overflow-x: auto;
+    padding: 0;
+    margin: 0;
+}
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 600px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(6px);
+    border-radius: 10px;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+/* Asegura que la tabla use todo el ancho disponible */
+.tabla-elegante {
+    width: 100%;
+    min-width: 1200px; /* Evita que se comprima mucho en pantallas grandes */
+    border-collapse: collapse;
+    background-color: transparent !important;
+    font-size: 14px;
+    color: #1a1a1a;
+}
+/* Asegura que el contenedor general no tenga margen o padding lateral */
+body,
+.tabla-wrapper,
+.tabla-contenedor {
+    margin: 0;
+    padding: 0;
+}
+
+/* Hace que ocupe el ancho completo real del viewport */
+.tabla-wrapper {
+    width: 100vw; /* ancho total de la ventana */
+    max-width: 100vw;
+    overflow-x: auto;
+    margin: 0 auto;
+}
+
+/* Opcional: elimina padding horizontal del body si existiera */
+body {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+
+    /* Celdas */
+    .tabla-elegante td {
+        border: 1px solid #dee2e6;
+        white-space: nowrap;
+        padding: 8px 10px;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    /* Cabecera sticky para facilitar scroll */
+    .tabla-elegante thead {
+        position: sticky;
+        top: 0;
+        background-color: #030754;
+        z-index: 10;
+    }
+
+/* Reinicio de padding, margin y border para contenedores relacionados */
+.tabla-contenedor,
+.tabla-scroll-fija {
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+
+/* Transición suave en filas */
+.tabla-elegante tbody tr {
+    transition: all 0.2s ease;
+}
+
+/* Filas pares con fondo gris claro transparente */
+.tabla-elegante tr:nth-child(even) {
+    background-color: rgba(250, 250, 250, 0.2);
+}
+
+/* Filas impares con fondo gris ligeramente distinto */
+.tabla-elegante tr:nth-child(odd) {
+    background-color: rgba(240, 240, 240, 0.2);
+}
+
+/* Cambio de color en hover de fila */
+.tabla-elegante tr:hover {
+    background-color: #7A7A7A !important;
+}
+
+/* ------------------------ */
+/* Estilos responsivos       */
+/* (para pantallas pequeñas) */
+/* ------------------------ */
+@media (max-width: 768px) {
+    .tabla-contenedor {
+        overflow-x: auto;
+    }
+
+    .tabla-elegante {
+        font-size: 0.7rem;
+    }
+
+    .btn {
+        font-size: 0.6rem;
+        padding: 0.25rem 0.4rem;
+    }
+}
+
+/* ------------------------ */
+/* Scroll para tabla-scroll-fija */
+/* ------------------------ */
+.tabla-scroll-fija table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla-scroll-fija {
+    min-width: 100%;
+}
+
+    .tabla-scroll-fija::-webkit-scrollbar {
+        height: 12px;
+    }
+
+    .tabla-scroll-fija::-webkit-scrollbar-thumb {
+        background: #030754;
+        border-radius: 5px;
+    }
+
+    .tabla-scroll-fija::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Cabecera tabla-scroll-fija sin bordes ni sombras */
+    .tabla-scroll-fija thead {
+        border-bottom: none;
+        margin: 0;
+        box-shadow: none;
+    }
+
+/* ------------------------ */
+/* Estilos generales de celdas */
+/* ------------------------ */
+td {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+    /* Centrado y ancho fijo para primera columna */
+    th:first-child,
+    td:first-child {
+        text-align: center;
+        width: 60px;
+    }
+
+/* ------------------------ */
+/* Botones de acciones       */
+/* ------------------------ */
+.acciones-btns {
+    display: flex;
+    align-items: center;
+    gap: 4px; /* espacio entre botones */
+}
+
+    .acciones-btns form {
+        margin: 0;
+    }
+    .acciones-btns .btn {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.8rem;
+        background-color: #030754;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        transition: background 0.3s ease;
+    }
+
+    /* Botón Modificar */
+    .btn-modificar:hover {
+        background-color: #f0ad4e; 
+        color: white;
+    }
+
+    /* Botón Eliminar */
+    .btn-eliminar:hover {
+        background-color: #c9302c; 
+        color: white;
+    }
+
+    /* Botón Enviar a Taller */
+    .btn-taller:hover {
+        background-color: #5bc0de; 
+        color: white;
+    }
+
+/* ------------------------ */
+/* Semaforo       */
+/* ------------------------ */
+.semaforo {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    margin: 0 auto;
+    vertical-align: middle;
+}
+
+    .semaforo.rojo {
+        background-color: red;
+    }
+
+    .semaforo.amarillo {
+        background-color: gold;
+    }
+
+    .semaforo.verde {
+        background-color: green;
+    }
+
+    .semaforo.gris {
+        background-color: #ccc;
+    }
+
+/* ------------------------ */
+/* ------------------------ */
+/* ------------------------ */
+/* ------------------------ */
+/* ------------------------ */
+
+
+
+.titulo-equipos {
+    display: inline-block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding: 15px 30px;
+    margin-bottom: 20px;
+    color: rgba(0, 0, 0, 0.85); /* texto negro con un poco de transparencia para suavizar */
+    background-color: rgba(255, 255, 255, 0.25); /* fondo blanco con transparencia para que el difuminado se note pero no oscurezca */
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* sombra más suave para que no opaque */
+    /* Opcional para mejorar legibilidad en pantallas pequeñas */
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+}
+
+.titulo-contenedor {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.filtro-equipos {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #222; /* gris muy oscuro para no ser negro puro */
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 6px;
+}
+
+.filtro-equipos {
+    font-size: 1.5rem; /* Tamaño ligeramente mayor para destacar */
+    font-weight: 700; /* Negrita para mejor lectura */
+    color: #1f1f1f; /* Gris oscuro para evitar negro puro */
+    text-align: center;
+    margin-bottom: 20px;
+    /* Sombra sutil para dar profundidad sin exagerar */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/*Asignacion de color a las celdas deshabilitadas de las tablas*/
+.fila-deshabilitada {
+    background-color: #f3f3f3;
+    color: #888;
+    font-style: italic;
+}
+/*14/06*/
+. /* Fondo general difuminado */
+body {
+    background: linear-gradient(to bottom right, #f0f4f8, #e0ecf4);
+    min-height: 100vh;
+    padding: 30px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Contenedor del formulario */
+.container-form {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+    max-width: 800px;
+    margin: auto;
+}
+
+/* Título principal */
+h2 {
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+/* Etiquetas */
+.form-label {
+    font-weight: 500;
+    color: #333;
+}
+
+/* Campos input */
+.form-control {
+    border-radius: 10px;
+}
+
+/* Campos solo lectura */
+.form-control-readonly {
+    background-color: #f9f9f9;
+    border: 1px solid #ccc;
+    color: #555;
+}
+
+/* Botones */
+.btn {
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: #337ab7;
+    border-color: #2e6da4;
+}
+
+.btn-success {
+    background-color: #5cb85c;
+    border-color: #4cae4c;
+}
+
+.btn-secondary {
+    background-color: #ccc;
+    color: #333;
+}
+
+.alert {
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.text-danger {
+    font-size: 0.9rem;
+}
+/* Estilo especial para el área de observaciones */
+.area-observaciones {
+    resize: vertical;
+    min-height: 150px;
+    padding: 12px;
+    font-size: 1rem;
+    line-height: 1.5;
+    border-radius: 12px;
+    background-color: #fdfdfd;
+    border: 1px solid #ccc;
+}
+
+}
+/* Campos más chicos para fechas */
+.campo-fecha {
+    max-width: 100%;
+}
+
+@media (min-width: 768px) {
+    .campo-fecha {
+        max-width: 100%;
+    }
+}
+/* Campo técnico más chico en pantallas grandes */
+.tecnico-box {
+    max-width: 40%;
+}
+
+.container-form {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 30px 40px;
+    background: rgba(255, 255, 255, 0.15); /* blanco semitransparente */
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+    color: #222;
+}
+
+.area-observaciones {
+    min-height: 40px;
+    max-height: 300px;
+    overflow-y: hidden;
+    resize: none;
+    transition: height 0.2s ease;
+}
+
+
+    .area-observaciones:focus {
+        border-color: rgba(31, 38, 135, 0.8);
+        background: rgba(255, 255, 255, 0.4);
+        outline: none;
+        box-shadow: 0 0 10px rgba(31, 38, 135, 0.7);
+    }
+/* Botón Guardar */
+.btn-guardar {
+    background-color: #007bff; /* azul por defecto */
+    color: white;
+    animation: floatUpDown 3s ease-in-out infinite;
+    transition: background-color 0.3s ease;
+}
+
+    .btn-guardar:hover {
+        background-color: #28a745; /* verde igual que Finalizar Reparación */
+        box-shadow: 0 6px 15px rgba(40, 167, 69, 0.7);
+    }
+
+/* Botón Cancelar */
+.btn-cancelar {
+    background-color: #007bff; /* azul por defecto igual que guardar */
+    color: white;
+    animation: floatDownUp 3s ease-in-out infinite;
+    transition: background-color 0.3s ease;
+}
+
+    .btn-cancelar:hover {
+        background-color: #dc3545; /* rojo para cancelar al hover */
+        box-shadow: 0 6px 15px rgba(220, 53, 69, 0.7);
+    }
+
+/* Botón Finalizar Reparación (verde) */
+.btn-finalizar {
+    background-color: #28a745;
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.4);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    border-radius: 8px;
+    padding: 10px 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+    .btn-finalizar:hover {
+        background-color: #1e7e34;
+        box-shadow: 0 6px 15px rgba(30, 126, 52, 0.7);
+        transform: scale(1.05);
+        transition-duration: 0.2s;
+    }
+    /*15/06*/
+
+

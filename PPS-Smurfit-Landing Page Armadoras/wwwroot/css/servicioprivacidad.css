@@ -1,0 +1,102 @@
+﻿/* La imagen de fondo en todo el body, fija y que cubra toda la pantalla */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    background-image: url('/image/logosombra.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed; /* Fondo fijo */
+    min-height: 100vh;
+}
+
+    /* Capa oscura para mejorar contraste */
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0,0,0,0.6);
+        z-index: -1;
+    }
+
+/* Contenedor principal */
+.contenido {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px 40px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.7);
+    backdrop-filter: blur(6px); /* Efecto vidrio */
+}
+
+/* Títulos */
+h1, h2 {
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+/* Lista */
+ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    line-height: 1.6;
+}
+
+li {
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    color: #ccc;
+    margin: 20px 0;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* Botón Volver */
+.btn-volver {
+    display: inline-block;
+    padding: 12px 25px;
+    border: 2px solid #fff;
+    color: #fff;
+    background-color: transparent;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    margin: 8px;
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+    position: relative;
+    background: linear-gradient(45deg, #00d2ff, #3a7bd5);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 210, 255, 0.4);
+}
+
+    /* Efecto hover */
+    .btn-volver:hover {
+        transform: translateY(-4px) scale(1.05);
+        box-shadow: 0 10px 25px rgba(0, 210, 255, 0.6);
+        background: linear-gradient(45deg, #3a7bd5, #00d2ff);
+    }

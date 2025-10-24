@@ -1,0 +1,67 @@
+﻿@model List<PPS_Smurfit_Landing_Page_Armadoras.Managers.ModelFactories.UbicacionActualMaquinasVM>
+
+@{
+    ViewData["Title"] = "Ubicación de máquinas";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/indexubicacionactualmaquinas.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.css" />
+}
+
+<div class="header-container">
+    <h2 class="titulo-vidrio">@ViewData["Title"]</h2>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning-custom">
+        No se encontraron datos de máquinas para mostrar.
+    </div>
+}
+else
+{
+    <div class="tabla-scroll-container">
+        <table class="tabla-elegante" id="tablaUbicacion">
+            <thead>
+                <tr>
+                    <th>CUIT</th>
+                    <th>Razón Social</th>
+                    <th>Mercado</th>
+                    <th>Nombre</th>
+                    <th>Planta</th>
+                    <th>ID Sucursal</th>
+                    <th>Ubicación</th>
+                    <th>Provincia</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Serie</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="text-truncate">@item.cuit</td>
+                        <td class="text-truncate">@item.razon_social</td>
+                        <td class="text-truncate">@item.mercado</td>
+                        <td class="text-truncate">@item.nombre</td>
+                        <td class="text-truncate">@item.planta</td>
+                        <td class="text-truncate">@item.id_sucursal</td>
+                        <td class="text-truncate">@item.ubicacion</td>
+                        <td class="text-truncate">@item.provincia</td>
+                        <td class="text-truncate">@item.marca</td>
+                        <td class="text-truncate">@item.modelo</td>
+                        <td class="text-truncate">@item.serie</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
+    <script src="~/js/indexubicacionactualmaquinas.js" asp-append-version="true"></script>
+}

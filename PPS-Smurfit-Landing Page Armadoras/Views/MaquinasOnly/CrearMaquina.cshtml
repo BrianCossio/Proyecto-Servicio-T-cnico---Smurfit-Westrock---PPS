@@ -1,0 +1,99 @@
+﻿@model PPS_Smurfit_Landing_Page_Armadoras.Managers.Entidades.Maquina
+
+@{
+    ViewData["Title"] = "Crear Nueva Máquina";
+    Layout = null;
+}
+
+<link rel="stylesheet" href="~/css/ventanasAbmUsuarios.css" />
+
+<style>
+    /* Eliminar los spinners en inputs type="number" */
+    /* Chrome, Safari, Edge */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    /* Firefox */
+    input[type=number] {
+        -moz-appearance: textfield;
+    }
+</style>
+
+<div class="formulario-personalizado sin-padding">
+    <h2>@ViewData["Title"]</h2>
+
+    @if (ViewData.ModelState.ErrorCount > 0)
+    {
+        <div class="alert alert-danger" role="alert">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <p>@error.ErrorMessage</p>
+            }
+        </div>
+    }
+
+    <form asp-action="CrearMaquina" method="post" id="formCrearMaquina">
+        <div class="form-columns">
+            <div class="grupo-campo">
+                <label for="marca" class="form-label">Marca</label>
+                <select id="marca" name="marca" class="form-control" required>
+                    <option value="">Seleccione una marca</option>
+                    @foreach (var marca in ViewBag.Marcas)
+                    {
+                        <option value="@marca.nombre_marca">@marca.nombre_marca</option>
+                    }
+                </select>
+                <span asp-validation-for="marca" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label for="modelo" class="form-label">Modelo</label>
+                <select id="modelo" name="modelo" class="form-control" required>
+                    <option value="">Seleccione un modelo</option>
+                </select>
+                <span asp-validation-for="modelo" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="serie" class="form-label"></label>
+                <input asp-for="serie" class="form-control" required />
+                <span asp-validation-for="serie" class="error-validacion"></span>
+            </div>
+
+            <div class="grupo-campo">
+                <label asp-for="produccion" class="form-label"></label>
+                <input asp-for="produccion" type="number" class="form-control" />
+                <span asp-validation-for="produccion" class="error-validacion"></span>
+            </div>
+        </div>
+
+        <div class="botones">
+            <button type="submit" class="btn-guardar">Crear</button>
+            <button type="button" class="btn-cancelar btn-outline-danger" onclick="closeModal('crearMaquinaModal')">Cancelar</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<script>
+    function closeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            modal.style.display = 'none';
+        }
+        const contenido = document.getElementById('contenidoModalCrear');
+        if (contenido) {
+            contenido.innerHTML = '';
+        }
+    }
+
+    setTimeout(function () {
+        $(".alert-success").fadeOut("slow");
+    }, 4000);
+</script>

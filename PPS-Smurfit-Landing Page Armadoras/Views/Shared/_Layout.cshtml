@@ -1,0 +1,190 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PPS_Smurfit_Landing_Page_Armadoras</title>
+
+    <!-- Cargamos nuestros CSS personalizados -->
+    <link rel="stylesheet" href="~/css/_Layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/tablas.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/historialvisitas.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/editarmaquina.css" asp-append-version="true" />
+
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    @{
+        var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+        var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    }
+
+    <!-- HEADER FIJO -->
+    @{
+        bool abmActivo =
+        (currentController == "MaquinasOnly" && currentAction == "IndexMaquinasOnly") ||
+        (currentController == "Usuarios" && currentAction == "Index") ||
+        (currentController == "Clientes" && currentAction == "IndexSoloClientes");
+    }
+
+    <header>
+        @if (currentController != "Login")
+        {
+            <nav class="navbar-custom">
+                <div class="container-fluid">
+                    <!-- Logo SIN div me-3 extra -->
+                    <a class="navbar-brand">
+                        <img src="~/image/LogoSmurfitBlanco.png" alt="Logo de Smurfit Kappa" />
+                    </a>
+                </div>
+
+                    <!-- Menú y buscador SIN clases Bootstrap extra -->
+                <div id="navbarContent">
+                        <ul class="navbar-nav">
+                            <li class="@(currentController == "Monitor" && currentAction == "IndexMonitor" ? "active" : "")">
+                                <a href="@Url.Action("IndexMonitor", "Monitor")">Monitor</a>
+                            </li>
+                            <li class="@(currentController == "Monitor" && currentAction == "Mapa" ? "active" : "")">
+                                <a href="@Url.Action("Mapa", "Monitor")">Mapa de Máquinas</a>
+                            </li>
+                            <li class="@(currentController == "MaquinasOnly" && currentAction == "IndexUbicacionActualMaquinas" ? "active" : "")">
+                                <a href="@Url.Action("IndexUbicacionActualMaquinas", "MaquinasOnly")">Ubicación Actual de Máquinas</a>
+                            </li>
+                            <li class="@(currentController == "HistorialVisitas" && currentAction == "IndexHistorialVisitas" ? "active" : "")">
+                                <a href="@Url.Action("IndexHistorialVisitas", "HistorialVisitas")">Historial Visitas</a>
+                            </li>
+                            <li class="@(currentController == "Clientes" && currentAction == "IndexClientes" ? "active" : "")">
+                                <a href="@Url.Action("IndexClientes", "Clientes")">Clientes</a>
+                            </li>
+                            <li class="@(currentController == "MaquinasOnly" && currentAction == "IndexMaquinasTecnicos" ? "active" : "")">
+                                <a href="@Url.Action("IndexMaquinasTecnicos", "MaquinasOnly")">Máquinas</a>
+                            </li>
+
+                            @if (User.IsInRole("administrador"))
+                            {
+                                <!-- Dropdown ABM corregido -->
+                                <li class="dropdown">
+                                    <a href="#" class="dropdown-toggle @(abmActivo ? "active" : "")">ABM</a>
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <a href="@Url.Action("IndexMaquinasOnly", "MaquinasOnly")"
+                                               class="@(currentController == "MaquinasOnly" && currentAction == "IndexMaquinasOnly" ? "active" : "")">
+                                                ABM Máquinas
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="@Url.Action("Index", "Usuarios")"
+                                               class="@(currentController == "Usuarios" && currentAction == "Index" ? "active" : "")">
+                                                ABM Usuarios
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="@Url.Action("IndexSoloClientes", "Clientes")"
+                                               class="@(currentController == "Clientes" && currentAction == "IndexSoloClientes" ? "active" : "")">
+                                                ABM Clientes y Sucursales
+                                            </a>
+                                        </li>
+
+                                    </ul>
+                                </li>
+                            }
+                        </ul>
+
+                        <!-- Buscador SIN clases Bootstrap - Oculto en Monitor -->
+                    @if (!(currentController == "Monitor" && currentAction == "IndexMonitor"))
+                    {
+                            <form class="search-navbar-form" asp-controller="Buscar" asp-action="Resultado" method="get" role="search">
+                                <input type="search" name="query" placeholder="Buscar..." aria-label="Buscar" />
+                            </form>
+                    }
+                    <!-- Usuario y logout -->
+                    <div class="d-flex align-items-center">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            var nombre = User.FindFirst(System.Security.Claims.ClaimTypes.Name)?.Value;
+                            var apellido = User.FindFirst(System.Security.Claims.ClaimTypes.Surname)?.Value;
+                            var rol = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value;
+
+                            <span class="navbar-text">
+                                Hola, @nombre @apellido (Rol: @rol)
+                            </span>
+                            <!-- Botón logout que abre el modal -->
+                            <button type="button" class="logout-btn" onclick="document.getElementById('logoutConfirmModal').style.display='flex'">Logout</button>
+                        }
+                    </div>
+                </div>
+            </nav>
+        }
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main role="main" class="main-content">
+        @RenderBody()
+    </main>
+
+    <!-- FOOTER FIJO -->
+    <footer class="footer">
+        <div class="container">
+            <a class="navbar-brand">
+                <img src="~/image/LogoSmurfitBlanco.png" alt="Logo de Smurfit Kappa" />
+            </a>
+            <div class="text-center">
+                © 2025 Smurfit Westrock
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal logout del CSS -->
+    <div id="logoutConfirmModal" class="logout-modal" style="display:none;">
+        <div class="logout-modal-content">
+            <p>¿Realmente quieres desconectarte?</p>
+            <button id="confirmLogoutBtn" class="btn-outline-danger">Aceptar</button>
+            <button id="cancelLogoutBtn" class="btn-outline-secondary">Cancelar</button>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/_layout.js" asp-append-version="true"></script>
+
+    <!-- JavaScript para el modal (funcionalidad que faltaba) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Confirmar logout
+            document.getElementById('confirmLogoutBtn').onclick = function() {
+                // Crear form para POST logout manteniendo la funcionalidad ASP.NET
+                var form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '@Url.Action("Logout", "Login")';
+
+                // Agregar token antiforgery si existe
+                var tokenInput = document.querySelector('input[name="__RequestVerificationToken"]');
+                if (tokenInput) {
+                    var hiddenToken = document.createElement('input');
+                    hiddenToken.type = 'hidden';
+                    hiddenToken.name = '__RequestVerificationToken';
+                    hiddenToken.value = tokenInput.value;
+                    form.appendChild(hiddenToken);
+                }
+
+                document.body.appendChild(form);
+                form.submit();
+            };
+
+            // Cancelar logout
+            document.getElementById('cancelLogoutBtn').onclick = function() {
+                document.getElementById('logoutConfirmModal').style.display = 'none';
+            };
+
+            // Cerrar modal haciendo clic fuera
+            document.getElementById('logoutConfirmModal').onclick = function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                }
+            };
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

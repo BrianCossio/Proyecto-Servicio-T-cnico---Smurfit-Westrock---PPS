@@ -1,0 +1,716 @@
+﻿/* Márgenes similares a Bootstrap */
+.mb-3 {
+    margin-bottom: 1rem;
+}
+
+/* === CONFIGURACIÓN BASE PARA OCUPAR TODA LA ALTURA === */
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Remover configuraciones que fuerzan altura en contenedores padre */
+
+/* === NUEVOS ESTILOS PARA REPLICAR LISTA DE MÁQUINAS === */
+
+/* Contenedor header */
+.header-container {
+    position: relative;
+    height: 60px;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+/* Título estilo vidrio */
+.titulo-vidrio {
+    display: inline-block;
+    padding: 0.6rem 1.5rem;
+    background: linear-gradient(145deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.15));
+    border-radius: 16px;
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.25), inset 1px 1px 3px rgba(255, 255, 255, 0.15), inset -1px -1px 6px rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #000;
+    font-weight: 700;
+    font-size: 1.8rem;
+    user-select: none;
+    white-space: nowrap;
+    font-family: "Segoe UI", "Roboto", sans-serif;
+    margin: 0;
+    z-index: 10;
+    position: relative;
+}
+
+/* === CONTENEDOR PRINCIPAL MODIFICADO PARA LLEGAR AL FOOTER === */
+.main-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 80vh;
+    padding-top: 20px;
+}
+
+/* === ESTILOS MEJORADOS PARA HEADER FIJO Y SCROLL - MODIFICADO === */
+
+/* Contenedor scroll mejorado para header fijo - OCUPA TODO EL ESPACIO */
+.tabla-scroll-container {
+    flex: 1;
+    min-height: 60vh;
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid #dee2e6;
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    position: relative;
+    margin-bottom: 0;
+    /* Firefox scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: #030754 rgba(255, 255, 255, 0.3);
+}
+
+    /* WebKit Scrollbar */
+    .tabla-scroll-container::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    .tabla-scroll-container::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+    }
+
+    .tabla-scroll-container::-webkit-scrollbar-thumb {
+        background-color: #030754;
+        border-radius: 8px;
+        border: 2px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 0 8px 2px rgba(63, 140, 255, 0.5);
+        transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .tabla-scroll-container::-webkit-scrollbar-thumb:hover {
+            background-color: #030754;
+            box-shadow: 0 0 12px 4px rgba(63, 140, 255, 0.9);
+        }
+
+    .tabla-scroll-container::-webkit-scrollbar-corner {
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+/* === ESTILOS ORIGINALES MODIFICADOS === */
+
+/* Estilo vidrio para tabla elegante */
+.vidrio {
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 15px;
+}
+
+/* Contenedor para botones superiores alineados a la derecha */
+.contenedor-botones-superior {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    padding-right: 1rem;
+    z-index: 10;
+    position: relative;
+}
+
+/* Botones estilo general mejorados */
+a.btn-agregar,
+a.btn-modificar,
+button.btn-desactivar,
+a.btn-ver {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    text-align: center;
+    vertical-align: middle;
+    user-select: none;
+    border: 1px solid transparent;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    text-decoration: none;
+    color: white;
+    transition: all 0.3s ease;
+    font-family: "Segoe UI", "Roboto", sans-serif;
+}
+
+/* Símbolo dentro del botón */
+.btn-icon {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #1eff00;
+    user-select: none;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    top: -3px;
+}
+
+/* Colores botones */
+a.btn-agregar {
+    background-color: #030754;
+    border-color: transparent;
+    color: #fff;
+    font-weight: 700;
+    font-family: "Segoe UI", "Roboto", sans-serif;
+    white-space: nowrap;
+}
+
+    a.btn-agregar:hover {
+        background-color: #030754;
+        border-color: transparent;
+        color: #1eff00;
+        box-shadow: 0 6px 12px rgba(30, 255, 0, 0.8);
+        text-decoration: none;
+    }
+
+a.btn-modificar {
+    background-color: #030754;
+    border-color: transparent;
+    color: #fff;
+    font-weight: 700;
+    font-family: "Segoe UI", "Roboto", sans-serif;
+}
+
+    a.btn-modificar:hover {
+        background-color: #030754;
+        border-color: #1eff00;
+        box-shadow: 0 0 8px 2px #1eff00;
+        color: #fff;
+        text-decoration: none;
+    }
+
+button.btn-desactivar {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: #fff;
+}
+
+    button.btn-desactivar:hover {
+        background-color: #bb2d3b;
+        border-color: #b02a37;
+    }
+
+a.btn-ver {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+    color: #fff;
+}
+
+    a.btn-ver:hover {
+        background-color: #0b5ed7;
+        border-color: #0a58ca;
+    }
+
+/* === TABLA ELEGANTE CON HEADER FIJO - MODIFICADA === */
+
+/* Tabla con header fijo mejorado */
+.tabla-elegante {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0;
+    color: #000;
+    font-family: "Segoe UI", "Roboto", sans-serif;
+    font-size: 14px;
+    position: relative;
+}
+
+    /* Header sticky mejorado */
+    .tabla-elegante thead th {
+        position: sticky !important;
+        top: 0 !important;
+        background-color: #030754 !important;
+        color: #fff;
+        border-bottom: 2px solid #030754;
+        padding: 12px;
+        text-align: center;
+        font-weight: 700;
+        z-index: 100 !important;
+        white-space: nowrap;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+        background-clip: padding-box;
+    }
+
+    /* Celdas del cuerpo de la tabla */
+    .tabla-elegante tbody td {
+        padding: 12px;
+        border-bottom: 1px solid rgba(3, 7, 84, 0.3);
+        text-align: center;
+        vertical-align: middle;
+        max-width: 180px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        position: relative;
+        z-index: 1;
+    }
+
+    .tabla-elegante tbody tr:nth-child(even) {
+        background-color: rgba(3, 7, 84, 0.05);
+    }
+
+    .tabla-elegante tbody tr:hover {
+        background-color: rgba(3, 7, 84, 0.15);
+        cursor: pointer;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Fila de "no hay registros" con comportamiento especial */
+    .tabla-elegante tbody tr.no-data td {
+        position: sticky;
+        top: 60px;
+        z-index: 5;
+        background-color: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        font-style: italic;
+        color: #666;
+        padding: 2rem;
+        text-align: center;
+    }
+
+/* Texto centrado para mensaje vacío */
+.texto-centro {
+    text-align: center;
+    padding: 1rem;
+    font-style: italic;
+    color: #555;
+}
+
+/* === ESTILOS PARA DATATABLES CON HEADER FIJO === */
+
+.tabla-scroll-container .dataTables_wrapper {
+    position: relative;
+}
+
+    /* Filtro de DataTables con posición fija */
+    .tabla-scroll-container .dataTables_wrapper .dataTables_filter {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 150 !important;
+        background-color: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        margin: 0;
+        padding: 10px 15px;
+        border-bottom: 1px solid rgba(3, 7, 84, 0.2);
+        text-align: right !important;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+        float: none !important;
+        display: block !important;
+    }
+
+        .tabla-scroll-container .dataTables_wrapper .dataTables_filter label {
+            font-family: "Segoe UI", "Roboto", sans-serif !important;
+            font-weight: 700 !important;
+            color: #030754 !important;
+            margin-right: 10px;
+            white-space: nowrap;
+        }
+
+        .tabla-scroll-container .dataTables_wrapper .dataTables_filter input {
+            padding: 8px 12px !important;
+            border: 2px solid #030754 !important;
+            border-radius: 8px !important;
+            font-size: 0.9rem !important;
+            width: 250px !important;
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(4px) !important;
+            -webkit-backdrop-filter: blur(4px) !important;
+            color: #030754 !important;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+        }
+
+            .tabla-scroll-container .dataTables_wrapper .dataTables_filter input:focus {
+                border-color: #1eff00 !important;
+                box-shadow: 0 0 8px 2px rgba(30, 255, 0, 0.5) !important;
+                outline: none !important;
+            }
+
+/* Ajustar encabezados para ordenamiento DataTables */
+.tabla-elegante th.sorting::after,
+.tabla-elegante th.sorting_asc::after,
+.tabla-elegante th.sorting_desc::after {
+    content: '';
+    display: inline-block;
+    width: 0;
+    height: 0;
+    margin-left: 5px;
+    vertical-align: middle;
+    border: 4px solid transparent;
+}
+
+.tabla-elegante th.sorting_asc::after {
+    border-bottom: 4px solid #1eff00 !important;
+}
+
+.tabla-elegante th.sorting_desc::after {
+    border-top: 4px solid #1eff00 !important;
+}
+
+/* === ESTILOS ORIGINALES MANTENIDOS === */
+
+/* Modal fondo */
+.modal-custom {
+    display: flex;
+    position: fixed;
+    z-index: 10000;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    justify-content: center;
+    align-items: center;
+    padding: 0px;
+}
+
+/* Contenedor del contenido modal con efecto vidrio */
+.modal-content-custom {
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px 40px;
+    width: 100%;
+    max-width: 95vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #222;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+    animation: aparecer 0.35s ease forwards;
+    margin: auto;
+}
+
+/* Botón cerrar (X) */
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: #eee;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    user-select: none;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+    .modal-close:hover,
+    .modal-close:focus {
+        color: #fff;
+    }
+
+/* Animación para que el modal aparezca suavemente */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Contenedor principal del formulario a lo ancho */
+.form-row {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* Columnas con ancho fijo para distribuir horizontalmente */
+.columna-form {
+    min-width: 0;
+}
+
+.columna-1 {
+    flex: 0 0 30%;
+}
+
+.columna-2 {
+    flex: 0 0 30%;
+}
+
+.columna-3 {
+    flex: 0 0 40%;
+    display: flex;
+    flex-direction: column;
+    max-height: 600px;
+    box-sizing: border-box;
+    padding-bottom: 1rem;
+}
+
+/* Estilo para grupos de formulario dentro de columnas */
+.form-row > .form-group {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Textarea para descripción */
+.columna-3 textarea.form-control {
+    flex-grow: 1;
+    min-height: 150px;
+    max-height: 400px;
+    overflow-y: auto;
+    resize: vertical;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+/* Ajustes para botones y contenedor */
+.form-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    width: 100%;
+}
+
+    .form-buttons button.btn-success,
+    .form-buttons a.btn-secondary {
+        padding: 0.5rem 1.25rem;
+        font-size: 1rem;
+        border-radius: 6px;
+        transition: background-color 0.3s ease;
+        cursor: pointer;
+    }
+
+        .form-buttons button.btn-success:hover {
+            background-color: #28a745cc;
+        }
+
+        .form-buttons a.btn-secondary:hover {
+            background-color: #6c757dcc;
+            color: #fff;
+        }
+
+/* Label descripción centrado y destacado */
+.columna-3 label[for="descripcion"] {
+    display: block;
+    text-align: center;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* Alertas éxito y error */
+.alert {
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 15px 20px;
+    margin-bottom: 1rem;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.alert-success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+    text-align: center;
+    font-size: 1.1rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* Etiquetas de campos */
+form label,
+.form-label {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    letter-spacing: 0.3px;
+}
+
+/* Sombra azul degradada al enfocar inputs, selects y textarea */
+form input.form-control:focus,
+form select.form-control:focus,
+form textarea.form-control:focus {
+    border-color: transparent;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.6), 0 0 8px 2px rgba(63, 81, 181, 0.6);
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+/* Botones especiales guardar y volver */
+button.guardarEmergente {
+    background-color: transparent;
+    border: 2px solid #1eff00;
+    color: #1eff00;
+}
+
+    button.guardarEmergente:hover {
+        background-color: #1eff00;
+        color: white;
+        box-shadow: 0 0 10px #1eff00;
+    }
+
+a.volverEmergente {
+    background-color: transparent !important;
+    border: 2px solid #ff4d4f !important;
+    color: #ff4d4f !important;
+    text-decoration: none;
+}
+
+    a.volverEmergente:hover {
+        background-color: #ff4d4f;
+        color: white;
+        box-shadow: 0 0 10px #ff4d4f;
+    }
+
+/* === RESPONSIVE MEJORADO === */
+@media (max-width: 768px) {
+    .main-container {
+        min-height: 70vh;
+        padding-top: 10px;
+    }
+
+    .tabla-scroll-container {
+        min-height: 50vh;
+    }
+
+    .header-container {
+        flex-direction: column;
+        height: auto;
+        gap: 1rem;
+        padding: 1rem 0;
+    }
+
+    .titulo-vidrio {
+        transform: none;
+        margin-bottom: 1rem;
+    }
+
+    .contenedor-botones-superior {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .tabla-scroll-container {
+        min-height: 300px;
+        max-height: none;
+    }
+
+    /* En móviles, desactivar sticky header para mejor experiencia */
+    .tabla-elegante thead th {
+        position: relative;
+        top: auto;
+    }
+
+    .tabla-scroll-container .dataTables_wrapper .dataTables_filter {
+        position: relative;
+        top: auto;
+        text-align: center !important;
+    }
+
+        .tabla-scroll-container .dataTables_wrapper .dataTables_filter input {
+            width: 100% !important;
+            max-width: 300px !important;
+        }
+
+    /* Responsive tipo tarjetas */
+    .tabla-elegante,
+    .tabla-elegante thead,
+    .tabla-elegante tbody,
+    .tabla-elegante th,
+    .tabla-elegante td,
+    .tabla-elegante tr {
+        display: block;
+    }
+
+        .tabla-elegante thead tr {
+            display: none;
+        }
+
+        .tabla-elegante tbody tr {
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .tabla-elegante tbody td {
+            padding-left: 50%;
+            position: relative;
+            text-align: left;
+            max-width: none;
+            border: none;
+            word-break: break-word;
+            white-space: normal;
+        }
+
+            .tabla-elegante tbody td::before {
+                position: absolute;
+                top: 1rem;
+                left: 1rem;
+                width: 45%;
+                white-space: nowrap;
+                font-weight: 700;
+                content: attr(data-label);
+                color: #333;
+            }
+
+    .form-row {
+        flex-direction: column;
+        max-width: 100%;
+        gap: 1rem;
+    }
+
+    .columna-1,
+    .columna-2,
+    .columna-3 {
+        flex: 1 1 100%;
+        min-width: auto;
+    }
+
+        .columna-3 textarea.form-control {
+            width: 100% !important;
+            margin: 0;
+        }
+
+    select.form-control,
+    input.form-control {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

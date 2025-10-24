@@ -1,0 +1,234 @@
+﻿@model List<PPS_Smurfit_Landing_Page_Armadoras.Managers.Entidades.Maquina>
+@{
+    ViewData["Title"] = "Gestión de Máquinas";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/maquinasonly.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.css" />
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning-custom">
+        No se encontraron máquinas para mostrar.
+    </div>
+}
+else
+{
+
+    <div class="main-container">
+        <div class="header-container">
+            <h2 class="titulo-vidrio">@ViewData["Title"]</h2>
+        </div>
+
+        <div class="boton-container-maquinas">
+            @if (User.IsInRole("administrador"))
+            {
+                <button class="btn-agregar" onclick="openModal('crearMaquinaModal')">
+                    <span class="btn-icon">+</span> Agregar Máquina Nueva
+                </button>
+            }
+        </div>
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success-custom" role="alert" id="alert-success"
+                 style="margin: 2.5rem auto 1rem auto; /* Estilo en línea para mantener el layout del mensaje de éxito */
+                            background-color: #d4edda; color: #155724;
+                            border: 1px solid #c3e6cb; padding: 15px 20px;
+                            border-radius: 8px; text-align: center;
+                            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                            transition: opacity 1s ease;">
+                @TempData["Success"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger-custom" role="alert" id="alert-error"
+                 style="margin: 2.5rem auto 1rem auto; /* Estilo en línea para mantener el layout del mensaje de error */
+                            background-color: #f8d7da; color: #721c24;
+                            border: 1px solid #f5c6cb; padding: 15px 20px;
+                            border-radius: 8px; text-align: center;
+                            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                            transition: opacity 1s ease;">
+                @TempData["Error"]
+            </div>
+        }
+        <div class="tabla-scroll-container" style="margin-top: 0; padding-top: 0;">
+            <table class="tabla-elegante display nowrap" id="tablaMaquinas" style="width:100%">
+                <thead>
+                    <tr>
+                        <th scope="col">Marca</th>
+                        <th scope="col">Modelo</th>
+                        <th scope="col">Serie</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Producción</th>
+                        <th scope="col">¿Cliente Asociado?</th>
+                        <th scope="col">Mercado</th>
+                        <th scope="col">Planta</th>
+                        @if (User.IsInRole("administrador"))
+                        {
+                            <th scope="col">Acciones</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var maquina in Model)
+                    {
+                        <tr>
+                            <td class="text-truncate">@maquina.marca</td>
+                            <td class="text-truncate">@maquina.modelo</td>
+                            <td class="text-truncate">@maquina.serie</td>
+                            <td class="text-truncate">@maquina.estado</td>
+                            <td class="text-truncate">@maquina.produccion</td>
+                            <td class="text-truncate">@(maquina.cliente_asociado.HasValue ? "Sí" : "No")</td>
+                            <td class="text-truncate">@(maquina.mercado ?? "-")</td>
+                            <td class="text-truncate">@(maquina.planta ?? "-")</td>
+                            @if (User.IsInRole("administrador"))
+                            {
+                                <td style="white-space: nowrap;">
+                                    <div class="acciones-btns">
+                                        @if (maquina.estado != "baja")
+                                        {
+                                            <button class="btn-warning-custom btn-accion"
+                                                    onclick="openModal('editarMaquinaModal', @maquina.id_maquina)">
+                                                Modificar
+                                            </button>
+                                        }
+
+                                        @if (!maquina.cliente_asociado.HasValue && maquina.estado == "back-up")
+                                        {
+                                            <button class="btn-info-custom btn-accion"
+                                                    onclick="openModal('asociarClienteModal', @maquina.id_maquina)">
+                                                Asociar Cliente
+                                            </button>
+                                        }
+                                        
+                                        @if (maquina.cliente_asociado.HasValue && (maquina.estado == "activo" || maquina.estado == "taller"))
+                                        {
+                                            <form asp-action="DesasociarCliente" asp-controller="MaquinasOnly" method="post" style="display:inline;" class="form-desasociar">
+                                                <input type="hidden" name="idMaquina" value="@maquina.id_maquina" />
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn-desasociar btn-accion" data-serie="@maquina.serie">
+                                                    Desasociar Cliente
+                                                </button>
+                                            </form>
+                                        }
+
+                                        @if (maquina.estado != "baja")
+                                        {
+                                            <form asp-action="DarBajaMaquina" asp-controller="MaquinasOnly" method="post" style="display:inline;" class="form-baja">
+                                                <input type="hidden" name="idMaquina" value="@maquina.id_maquina" />
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn-baja btn-sm btn-accion" data-serie="@maquina.serie">
+                                                    Baja
+                                                </button>
+                                            </form>
+                                        }
+
+                                        @if (maquina.estado != "baja" && maquina.estado != "taller")
+                                        {
+                                            <form asp-action="EnviarMaquinaATaller" asp-controller="MaquinasOnly" method="post" style="display:inline;" class="form-taller">
+                                                <input type="hidden" name="idMaquina" value="@maquina.id_maquina" />
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn-taller btn-accion" data-serie="@maquina.serie">
+                                                    A Taller
+                                                </button>
+                                            </form>
+                                        }
+
+                                    </div>
+                                </td>
+
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+<!-- Modals -->
+<div class="custom-modal" id="crearMaquinaModal" style="display: none;">
+    <div class="custom-modal-content">
+        <button class="custom-modal-close" onclick="closeModal('crearMaquinaModal')">&times;</button>
+        <div class="custom-modal-body" id="crearMaquinaModalBody">
+            <!-- Contenido cargado vía AJAX -->
+        </div>
+    </div>
+</div>
+
+
+
+<div class="custom-modal" id="editarMaquinaModal" style="display: none;">
+    <div class="custom-modal-content">
+        <button class="custom-modal-close" onclick="closeModal('editarMaquinaModal')">&times;</button>
+        <div class="custom-modal-body" id="editarMaquinaModalBody">
+            <!-- Contenido cargado vía AJAX -->
+        </div>
+    </div>
+</div>
+
+
+<div class="custom-modal" id="asociarClienteModal" style="display: none;">
+    <div class="custom-modal-content">
+        <div class="custom-modal-header">
+            <h5>Asociar Cliente</h5>
+            <button class="custom-modal-close" onclick="closeModal('asociarClienteModal')">&times;</button>
+        </div>
+        <div class="custom-modal-body" id="asociarClienteModalBody">
+            <!-- Contenido cargado vía AJAX -->
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.11/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/js/IndexMaquinasOnly.js" asp-append-version="true"></script>
+
+
+    <script>
+        $(document).ready(function () {
+
+            if ($.fn.DataTable.isDataTable('#tablaMaquinas')) {
+                $('#tablaMaquinas').DataTable().destroy();
+            }
+
+            // Inicializar DataTable con fixedHeader 
+            $('#tablaMaquinas').DataTable({
+                fixedHeader: true,
+                paging: false,
+                searching: false,
+                info: false,
+                ordering: true,
+                order: [],
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.4/i18n/es-ES.json'
+                }
+            });
+
+            // Desvanecer mensajes de éxito y error
+            setTimeout(function () {
+                const successMsg = document.getElementById('alert-success');
+                if (successMsg) {
+                    successMsg.style.transition = "opacity 1s ease";
+                    successMsg.style.opacity = 0;
+                    setTimeout(() => successMsg.style.display = "none", 1000);
+                }
+
+                const errorMsg = document.getElementById('alert-error');
+                if (errorMsg) {
+                    errorMsg.style.transition = "opacity 1s ease";
+                    errorMsg.style.opacity = 0;
+                    setTimeout(() => errorMsg.style.display = "none", 1000);
+                }
+            }, 4000);
+
+        });
+    </script>
+}

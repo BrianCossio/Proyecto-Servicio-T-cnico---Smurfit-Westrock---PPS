@@ -1,0 +1,261 @@
+﻿/* Fondo de video fijo, cubre toda la pantalla */
+.video-fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2; /* Detrás de todo */
+}
+
+/* -------------------- Branding (logo y eslogan) -------------------- */
+.branding {
+    position: relative;
+    text-align: left;
+    margin: 20px 0;
+    z-index: 10; /* Encima de fondo */
+    color: white;
+}
+
+/* Logo con efecto hover */
+.logo {
+    width: 350px;
+    height: auto;
+    display: block;
+    margin-bottom: 10px;
+    transition: transform 0.3s, filter 0.3s;
+}
+
+    .logo:hover {
+        transform: scale(1.1);
+        filter: brightness(1.2);
+    }
+
+/* Texto del eslogan con sombra para mejor legibilidad */
+.slogan {
+    color: whitesmoke;
+    font-size: 12px;
+    margin: 0;
+    max-width: 350px;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
+}
+
+/* -------------------- Centrado del login -------------------- */
+.center-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Contenedor del login con fondo semitransparente y sombra futurista */
+.login-container {
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 45px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #0ff, 0 0 40px #00f;
+    text-align: center;
+    width: 320px;
+}
+
+/* Pie de página fijo con links estilizados */
+.login-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #666;
+    padding: 20px 0;
+    z-index: 10;
+}
+
+    .login-footer a {
+        margin: 0 10px;
+        color: #0ff;
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s;
+    }
+
+        .login-footer a:hover {
+            color: #fff;
+        }
+
+    .login-footer .mt-2 {
+        margin-top: 20px;
+        font-size: 14px;
+        color: #ccc;
+    }
+
+/* -------------------- Estilos del formulario -------------------- */
+/* Título principal */
+h2 {
+    margin-bottom: 20px;
+    color: #0ff;
+    font-size: 24px;
+}
+
+/* Etiquetas de inputs */
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #ccc;
+    text-align: left;
+}
+
+/* Inputs tipo número con diseño oscuro y efecto focus */
+/*input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #0ff;
+    border-radius: 8px;
+    background-color: #222;
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 20px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+    input[type="number"]:focus {
+        outline: none;
+        border-color: #0ff;
+        box-shadow: 0 0 10px #0ff;
+    }*/
+
+/* Inputs de tipo número, contraseña y texto con diseño oscuro y efecto focus */
+input[type="number"],
+input[type="password"],
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #0ff;
+    border-radius: 8px;
+    background-color: #222;
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 20px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+    input[type="number"]:focus,
+    input[type="password"]:focus,
+    input[type="text"]:focus {
+        outline: none;
+        border-color: #0ff;
+        box-shadow: 0 0 10px #0ff;
+    }
+
+/* Ocultar flechitas del input number en distintos navegadores */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* -------------------- Botón con estilo futurista y animación click -------------------- */
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #0ff, #00f);
+    border: none;
+    border-radius: 8px;
+    color: #000;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: transform 0.2s ease-in-out, background 0.3s;
+}
+
+    button:hover {
+        background: linear-gradient(90deg, #00f, #0ff);
+        color: #fff;
+    }
+
+    button:active {
+        transform: scale(0.97);
+    }
+
+        button:active::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 300%;
+            height: 300%;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: clickEffect 0.6s ease-out;
+            z-index: 0;
+        }
+
+    button::after {
+        content: '';
+        display: block;
+        position: absolute;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+/* Animación de efecto click en botón */
+@keyframes clickEffect {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+    }
+}
+
+/* -------------------- Mensajes de error -------------------- */
+p {
+    margin-top: 15px;
+    color: #ff4d4d;
+    font-weight: bold;
+    text-align: center;
+}
+/*1111111111111111111111111111111111111111111111111 */
+/* Botón elegante con sombra, degradado y sonido */
+.button-link {
+    display: inline-block;
+    padding: 12px 25px;
+    border: 2px solid #fff;
+    color: #fff;
+    background-color: transparent;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    margin: 8px;
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+    position: relative;
+}
+
+    .button-link:hover {
+        background: linear-gradient(45deg, #00d2ff, #3a7bd5);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 210, 255, 0.4);
+    }
+
+/*Fuente para las vistas de Login, Cambiar contraseña y Olvide mi contraseña*/
+body {
+    font-family: Arial, sans-serif;
+}

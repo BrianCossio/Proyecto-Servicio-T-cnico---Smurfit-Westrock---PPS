@@ -1,0 +1,90 @@
+﻿
+@model PPS_Smurfit_Landing_Page_Armadoras.Managers.ModelFactories.SucursalClienteVM
+
+@{
+    Layout = null;
+}
+
+<link rel="stylesheet" href="~/css/ventanasAbmUsuarios.css" />
+
+<div class="formulario-personalizado sin-padding">
+    <h2>Editar Sucursal</h2>
+
+    @if (ViewData.ModelState.ErrorCount > 0)
+    {
+        <div class="alert alert-danger" role="alert">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <p>@error.ErrorMessage</p>
+            }
+        </div>
+    }
+
+<form asp-action="EditarSucursal" method="post" id="formEditarSucursal">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="id_sucursal" />
+    <input type="hidden" asp-for="cuit" />
+
+    <div class="form-columns">
+        <div class="grupo-campo">
+            <label asp-for="ubicacion" class="form-label">Ubicación</label>
+            <input asp-for="ubicacion" class="form-control" required />
+            <span asp-validation-for="ubicacion" class="error-validacion"></span>
+        </div>
+
+        <div class="grupo-campo">
+            <label asp-for="provincia" class="form-label">Provincia</label>
+            <select asp-for="provincia" class="form-control" required>
+                <option value="">Seleccione una provincia</option>
+                @if (ViewBag.Provincias != null)
+                {
+                    foreach (var p in ViewBag.Provincias as List<string>)
+                    {
+                        <option value="@p">@p</option>
+                    }
+                }
+            </select>
+            <span asp-validation-for="provincia" class="error-validacion"></span>
+        </div>
+
+        <div class="grupo-campo">
+            <label asp-for="planta" class="form-label">Planta</label>
+            <input asp-for="planta" class="form-control" required />
+            <span asp-validation-for="planta" class="error-validacion"></span>
+        </div>
+
+        <div class="grupo-campo">
+            <label asp-for="mercado" class="form-label">Mercado</label>
+            <select asp-for="mercado" class="form-control" required>
+                <option value="">Seleccione un mercado</option>
+                <option value="INDUSTRIAL">INDUSTRIAL</option>
+                <option value="AGRICOLA">AGRICOLA</option>
+                <option value="VARIOS">VARIOS</option>
+            </select>
+            <span asp-validation-for="mercado" class="error-validacion"></span>
+        </div>
+
+    </div>
+
+    <div class="botones">
+        <button type="submit" class="btn-guardar">Guardar Cambios</button>
+        <button type="button" class="btn-cancelar btn-outline-danger" id="btnCancelarEditarSucursal">Cancelar</button>
+        </div>
+</form>
+</div>
+<partial name="_ValidationScriptsPartial" />
+
+<script>
+        // Botón cancelar cierra modal (asumiendo que el modal es controlado desde afuera)
+    $(document).on('click', '#btnCancelarEditarSucursal', function () {
+        $('#modalEditarSucursal').hide();
+        $('#contenidoModalEditar').html(''); // si usás AJAX para cargar contenido
+    });
+
+    // Desaparece mensaje éxito automáticamente
+    setTimeout(function () {
+        $(".alert-success").fadeOut("slow");
+    }, 4000);
+</script>
+
+}
